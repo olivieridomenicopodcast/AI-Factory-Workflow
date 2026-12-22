@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Factory di Niky: quadro e guida di installazione</title>
+<meta name="claude:search" content="Guida interattiva passo passo per costruire un home server AI: Ubuntu Server su un vecchio PC, Docker, n8n, Open WebUI, Tailscale, Ollama su un PC nuovo e un primo workflow di trascrizione podcast. Ha menu per sezioni, checklist spuntabili con barra di avanzamento, comandi con pulsante Copia e campi per inserire i propri indirizzi IP.">
+<style>
+:root{
+  --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --mute:#6b6a64; --line:#e4e2da;
+  --accent:#2563c9; --accent-soft:#e6eefb; --ok:#1f8a4c; --warn:#b45309; --warn-soft:#fdf1e0;
+  --code:#16181d; --code-ink:#e8e6df; --danger:#b42318; --danger-soft:#fdecea;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe5;--mute:#a09f97;--line:#33322e;
+  --accent:#7aa7f0;--accent-soft:#1c2a40;--ok:#5fcf8a;--warn:#f0b35c;--warn-soft:#33281a;
+  --code:#0c0d10;--code-ink:#e8e6df;--danger:#f2877d;--danger-soft:#3a1f1c}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.top-row{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:1.05rem;margin:0;flex:1 1 220px}
+.top h1 small{display:block;font-weight:400;color:var(--mute);font-size:.78rem}
+.prog{flex:1 1 200px;max-width:340px}
+.prog-label{font-size:.78rem;color:var(--mute);display:flex;justify-content:space-between}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:3px}
+.bar>i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.layout{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:20px 16px 60px}
+nav.side{position:sticky;top:78px;align-self:start}
+nav.side button{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:.95rem}
+nav.side button:hover{background:var(--accent-soft)}
+nav.side button[aria-current=page]{background:var(--accent);color:#fff;font-weight:600}
+nav.side button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.side .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+nav.side button[aria-current=page] .n{background:#ffffff33;color:#fff}
+nav.side .cnt{margin-left:auto;font-size:.72rem;opacity:.75}
+nav.side .done .cnt::before{content:"✓ "}
+nav.side .grp{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:14px 12px 4px}
+main{min-width:0}
+section.view{display:none}
+section.view.on{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2{font-size:1.7rem;line-height:1.2;margin:.2em 0 .5em}
+h3{font-size:1.15rem;margin:1.6em 0 .5em}
+.lead{font-size:1.1rem;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid3 .card{margin:0}
+.card h4{margin:0 0 4px;font-size:1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-bottom:6px}
+.callout{border-radius:12px;padding:12px 16px;margin:14px 0;border-left:5px solid var(--warn);background:var(--warn-soft)}
+.callout.danger{border-color:var(--danger);background:var(--danger-soft)}
+.callout.info{border-color:var(--accent);background:var(--accent-soft)}
+.callout b:first-child{display:block;margin-bottom:2px}
+.gloss{display:grid;gap:8px;margin:14px 0}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.gloss b{color:var(--accent)}
+/* diagram */
+.diag{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.box{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;text-align:center;min-width:220px;font-size:.9rem}
+.box b{display:block}
+.box span{color:var(--mute);font-size:.82rem}
+.box.main{border-color:var(--accent);background:var(--accent-soft)}
+.arrow{width:2px;height:22px;background:var(--mute);position:relative}
+.arrow::after{content:"";position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:7px solid var(--mute)}
+.split{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.split .arrow{margin:0 auto}
+.split>div{display:flex;flex-direction:column;align-items:center}
+/* tables */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ol.steps>li::after{content:"";position:absolute;left:14px;top:34px;bottom:2px;width:2px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+kbd,code.i{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--line);padding:1px 6px;border-radius:5px}
+kbd{border-bottom:2px solid var(--mute)}
+/* code */
+.code{position:relative;margin:10px 0 14px}
+.code pre{margin:0;background:var(--code);color:var(--code-ink);border-radius:12px;padding:14px 16px;padding-right:84px;overflow-x:auto;font:.84rem/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.code .lbl{position:absolute;left:14px;top:-9px;background:var(--accent);color:#fff;font-size:.68rem;padding:1px 9px;border-radius:99px;font-weight:700}
+.copy{position:absolute;top:8px;right:8px;border:0;border-radius:8px;padding:5px 11px;font-size:.78rem;font-weight:600;cursor:pointer;background:#ffffff22;color:#fff}
+.copy:hover{background:#ffffff44}
+.copy.ok{background:var(--ok)}
+.v{color:#ffd479;font-weight:700}
+/* checklist */
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:18px 0}
+.check h5{margin:10px 0 2px;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;border-top:1px solid var(--line)}
+.check h5+label{border-top:0}
+.check input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--ok);cursor:pointer}
+.check input:checked+span{text-decoration:line-through;color:var(--mute)}
+/* settings */
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.settings label{font-size:.85rem;color:var(--mute);display:block}
+.settings input{width:100%;margin-top:4px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:1rem ui-monospace,Menlo,Consolas,monospace}
+.settings input:focus{outline:2px solid var(--accent)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.pager button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:10px;font-size:.95rem;cursor:pointer}
+.pager button.p{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.pager button:hover{filter:brightness(.95)}
+.reset{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:.8rem;margin-top:24px}
+ul.tight{padding-left:20px}
+ul.tight li{margin:4px 0}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr;gap:10px;padding-top:10px}
+  nav.side{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:0 -16px;padding:0 16px 8px;scroll-snap-type:x proximity}
+  nav.side button{width:auto;flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--card);scroll-snap-align:start}
+  nav.side .grp{display:none}
+  nav.side .cnt{display:none}
+  h2{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>AI Factory di Niky<small>Quadro e guida di installazione · 22 dic 2026</small></h1>
+    <div class="prog" aria-live="polite">
+      <div class="prog-label"><span>Avanzamento</span><span id="pct">0%</span></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" id="nav" aria-label="Sezioni"></nav>
+
+<main>
+
+<!-- PANORAMICA -->
+<section class="view" id="v-panoramica" data-title="In breve" data-grp="Il quadro">
+  <h2>In breve</h2>
+  <p class="lead">Parti dal vecchio PC come server Linux e lascia il PC nuovo su Windows. Per il primo risultato non servono dual boot, RAM nuova o 15 agenti.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag">Server</span><h4>Vecchio PC</h4>Sempre acceso: riceve i file, lancia le automazioni e ospita l'interfaccia web.</div>
+    <div class="card"><span class="tag">Nodo AI</span><h4>PC nuovo</h4>Fa girare i modelli sulla RX 9060 XT, anche da Windows.</div>
+    <div class="card"><span class="tag">Claude</span><h4>Nel cloud</h4>Interviene solo per ragionamenti complessi, codice e revisione.</div>
+    <div class="card"><span class="tag">Primo traguardo</span><h4>Una puntata</h4>Metti dentro l'audio e ottieni trascrizione, capitoli e descrizione.</div>
+  </div>
+  <h3>Parole da conoscere</h3>
+  <div class="gloss">
+    <div><b>Skill</b> — una cartella con le istruzioni (<code class="i">SKILL.md</code>) ed eventuali script per un compito.</div>
+    <div><b>Agente</b> — un modello che segue quelle istruzioni e usa strumenti.</div>
+    <div><b>n8n</b> — fa partire i passaggi nell'ordine giusto.</div>
+    <div><b>MCP</b> — il modo standard per collegare un modello agli strumenti.</div>
+  </div>
+  <div class="callout info"><b>Come usare questa guida</b>Segui le sezioni in ordine dal menu. Spunta le caselle man mano: il progresso resta salvato nel tuo browser. Nelle Guide, scrivi i tuoi indirizzi IP nei campi in alto e tutti i comandi si aggiornano da soli.</div>
+  <h3>I tuoi indirizzi IP</h3>
+  <p>Inseriscili ora (o quando li scopri): compaiono evidenziati <span class="v" style="background:#16181d;padding:0 5px;border-radius:4px">in giallo</span> in tutti i comandi.</p>
+  <div class="settings">
+    <label>IP del server (vecchio PC)<input id="ip-srv" value="192.168.1.100" inputmode="decimal" autocomplete="off"></label>
+    <label>IP del PC nuovo (nodo AI)<input id="ip-pc" value="192.168.1.50" inputmode="decimal" autocomplete="off"></label>
+  </div>
+  <button class="reset" id="reset">Azzera tutte le spunte</button>
+</section>
+
+<!-- HARDWARE -->
+<section class="view" id="v-hardware" data-title="Architettura e hardware" data-grp="Il quadro">
+  <h2>Architettura e hardware</h2>
+  <p class="lead">Il server coordina, PC nuovo e Claude fanno il lavoro pesante.</p>
+  <div class="diag" role="img" aria-label="Schema: tu dal browser arrivi al server; il server parla con il PC nuovo e con Claude nel cloud">
+    <div class="box"><b>Tu, da PC o smartphone</b><span>browser; da fuori casa con Tailscale</span></div>
+    <div class="arrow"></div>
+    <div class="box main"><b>Server: vecchio PC, Ubuntu</b>n8n, Open WebUI, cartelle<br>trascrizione audio<br><span>sempre acceso</span></div>
+    <div class="arrow"></div>
+    <div class="split">
+      <div class="box"><b>Nodo AI: PC nuovo, Windows</b>Ollama sulla RX 9060 XT<br><span>solo quando è acceso</span></div>
+      <div class="box"><b>Claude, nel cloud</b>codice, revisione, casi difficili<br><span>i dati inviati escono di casa</span></div>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Componente</th><th>Vecchio PC (server)</th><th>PC nuovo (nodo e workstation)</th></tr>
+    <tr><td>CPU</td><td>Ryzen 5 3600</td><td>Ryzen 5 7500X3D</td></tr>
+    <tr><td>Scheda video</td><td>GTX 1660 Super 6 GB</td><td>RX 9060 XT 16 GB</td></tr>
+    <tr><td>RAM</td><td>8 GB</td><td>32 GB</td></tr>
+    <tr><td>Disco</td><td>SSD 512 GB</td><td>NVMe 1 TB</td></tr>
+    <tr><td>Sistema</td><td>Ubuntu Server</td><td>Windows 11 Pro</td></tr>
+  </table></div>
+  <p>Gli 8 GB del server bastano per iniziare. Passa a 16 GB se la memoria si riempie; 32 GB oggi non sono una priorità. La 1660 Super dovrebbe funzionare con Ollama: la <a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">pagina hardware</a> chiede compute capability 5.0 o superiore, pur non citandola per nome.</p>
+</section>
+
+<!-- CORREZIONI -->
+<section class="view" id="v-correzioni" data-title="Correzioni a ChatGPT" data-grp="Il quadro">
+  <h2>Cosa correggere rispetto a ChatGPT</h2>
+  <p class="lead">L'impianto generale regge, ma alcune scelte ti farebbero fare lavoro in più.</p>
+  <div class="tw"><table>
+    <tr><th>Detto nella chat</th><th>Cosa risulta</th><th>Cosa fare</th></tr>
+    <tr><td>Serve Ubuntu in dual boot sul PC nuovo</td><td>Su Windows la 9060 XT non è nella lista ROCm, ma Ollama <a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">usa Vulkan</a></td><td><b>Prova prima da Windows</b></td></tr>
+    <tr><td>La 9060 XT è supportata su Linux</td><td>Confermato, con <a href="https://rocm.docs.amd.com/" target="_blank" rel="noopener">driver ROCm 7</a></td><td>Valido se un giorno passi a Linux</td></tr>
+    <tr><td>Portare subito il server a 32 GB</td><td>Non serve per i primi servizi</td><td>Aspetta di vedere il consumo reale</td></tr>
+    <tr><td>Installare PostgreSQL</td><td>All'inizio n8n funziona con il suo database interno</td><td>Rimandalo</td></tr>
+    <tr><td>Ubuntu 24.04 e 26.04, a seconda del messaggio</td><td>Per il server la LTS attuale è la <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener">26.04.1</a></td><td><b>Usa la 26.04.1</b></td></tr>
+    <tr><td>Claude si collega via API a consumo</td><td>È una delle due strade: anche <code class="i">claude -p</code> <a href="https://code.claude.com/docs" target="_blank" rel="noopener">usa i limiti dell'abbonamento</a></td><td>Scegli in base all'uso</td></tr>
+  </table></div>
+  <div class="callout info"><b>Sul consiglio del tuo amico</b>Linux è comodo per i servizi sempre accesi, e quelli staranno sul server. Se la prova su Windows è troppo lenta o instabile, allora valuti il dual boot.</div>
+  <div class="callout"><b>Garanzia</b>Prima di aprire il PC nuovo o toccare le partizioni, chiedi per iscritto al negozio cosa coprono i sigilli.</div>
+</section>
+
+<!-- GUIDA 1 -->
+<section class="view" id="v-guida-1" data-title="Ubuntu Server" data-grp="Guide passo passo" data-guide="1">
+  <h2>Guida 1: Ubuntu Server sul vecchio PC</h2>
+  <div class="callout danger"><b>Attenzione: cancella tutto</b>L'installazione cancella tutto il disco del vecchio PC. Prima copia altrove ciò che vuoi tenere, comprese foto, progetti, salvataggi e licenze.</div>
+
+  <h3>Cosa ti serve</h3>
+  <ul class="tight">
+    <li>Chiavetta USB da almeno 8 GB (verrà cancellata).</li>
+    <li>Monitor e tastiera sul vecchio PC, solo per l'installazione.</li>
+    <li>Cavo Ethernet fino al router.</li>
+  </ul>
+
+  <h3>Prepara la chiavetta (dal PC Windows)</h3>
+  <ol class="steps">
+    <li>Scarica la ISO da <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener">ubuntu.com/download/server</a>: Ubuntu Server 26.04.1 LTS.</li>
+    <li>Scarica <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> e aprilo.</li>
+    <li>Scegli la chiavetta, poi la ISO.</li>
+    <li>Imposta schema partizione <b>GPT</b> e sistema di destinazione <b>UEFI</b>.</li>
+    <li>Premi Avvia e accetta la modalità consigliata.</li>
+  </ol>
+
+  <h3>BIOS del vecchio PC (Gigabyte B450M S2H V2)</h3>
+  <p>I nomi dei menu possono cambiare con la versione del BIOS.</p>
+  <ol class="steps">
+    <li>Accendi e premi <kbd>Canc</kbd> per entrare nel BIOS.</li>
+    <li>Controlla che l'avvio sia UEFI (CSM disattivato).</li>
+    <li>Cerca <b>AC BACK</b> e metti <b>Always On</b>: dopo un blackout il server si riaccende.</li>
+    <li>Salva con <kbd>F10</kbd>, inserisci la chiavetta e al riavvio premi <kbd>F12</kbd> per sceglierla.</li>
+  </ol>
+
+  <h3>Installazione</h3>
+  <ol class="steps">
+    <li>Lingua: <b>English</b> va benissimo, i messaggi di errore si cercano più facilmente. Tastiera: <b>Italian</b>.</li>
+    <li>Tipo: <b>Ubuntu Server</b> (non minimized).</li>
+    <li>Rete: lascia DHCP e segnati l'indirizzo IP mostrato.</li>
+    <li>Disco: <b>Use an entire disk</b>, scegliendo l'SSD da 512 GB.</li>
+    <li>Nel riepilogo controlla <code class="i">ubuntu-lv</code>: spesso usa solo una parte del disco. Modificalo e assegna la dimensione massima.</li>
+    <li>Profilo: nome server <code class="i">aifactory</code>, utente <code class="i">niky</code>, password lunga.</li>
+    <li>Spunta <b>Install OpenSSH server</b>.</li>
+    <li>Nella lista dei software extra non selezionare nulla, neanche Docker.</li>
+    <li>Alla fine riavvia e togli la chiavetta.</li>
+  </ol>
+
+  <h3>Primo collegamento (da Windows, PowerShell)</h3>
+  <p>Scrivi il tuo IP nel campo qui sotto. La password la chiede il terminale.</p>
+  <div class="settings"><label>IP del server<input class="ipmirror" data-for="ip-srv" id="ip-srv-2" inputmode="decimal" autocomplete="off"></label></div>
+  <div class="code"><pre>ssh niky@<span class="v" data-ip="srv"></span>
+sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo timedatectl set-timezone Europe/Rome
+sudo reboot</pre></div>
+  <p>Poi nel router cerca <b>prenotazione DHCP</b> e fissa quell'IP al server. Da ora monitor e tastiera non servono più.</p>
+
+  <div class="check" data-g="1">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="c1-1"><span>Mi collego al server con <code class="i">ssh</code> dal PC Windows</span></label>
+    <label><input type="checkbox" id="c1-2"><span>L'IP è fissato nel router</span></label>
+    <label><input type="checkbox" id="c1-3"><span><code class="i">df -h /</code> mostra quasi tutto il disco</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 2 -->
+<section class="view" id="v-guida-2" data-title="Servizi sul server" data-grp="Guide passo passo" data-guide="2">
+  <h2>Guida 2: i servizi sul server</h2>
+  <p class="lead">Tutti i comandi vanno dati nella finestra <code class="i">ssh</code>, un blocco alla volta.</p>
+
+  <h3>1 · Docker</h3>
+  <p>Sono i comandi della <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener">guida ufficiale</a>.</p>
+  <div class="code"><pre>sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release &amp;&amp; echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo docker run hello-world</pre></div>
+
+  <h3>2 · n8n</h3>
+  <p>Basato sulle variabili della <a href="https://docs.n8n.io/hosting/configuration/environment-variables/" target="_blank" rel="noopener">documentazione n8n</a>.</p>
+  <div class="code"><pre>sudo docker volume create n8n_data
+sudo docker run -d --name n8n --restart unless-stopped -p 5678:5678 -e GENERIC_TIMEZONE=Europe/Rome -e TZ=Europe/Rome -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n</pre></div>
+  <p>Apri <code class="i">http://<span data-ip="srv"></span>:5678</code> e crea tu l'account.</p>
+  <div class="callout"><b>Avviso sul "secure cookie"?</b>È perché usi http. In rete di casa puoi ricreare il container aggiungendo <code class="i">-e N8N_SECURE_COOKIE=false</code>.</div>
+
+  <h3>3 · Open WebUI</h3>
+  <p>Basato sul <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a>. L'indirizzo di Ollama lo aggiungi dopo, nella Guida 3.</p>
+  <div class="code"><pre>KEY=$(openssl rand -hex 32)
+sudo docker run -d --name open-webui --restart always -p 3000:8080 -e WEBUI_SECRET_KEY=$KEY -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main</pre></div>
+  <p>Apri <code class="i">http://<span data-ip="srv"></span>:3000</code> e crea subito l'account amministratore.</p>
+
+  <h3>4 · Accesso da fuori casa: Tailscale</h3>
+  <p>Dalla <a href="https://tailscale.com/kb/1031/install-linux" target="_blank" rel="noopener">guida Linux</a>:</p>
+  <div class="code"><pre>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</pre></div>
+  <p>Apri il link che compare e accedi. Installa l'app anche su smartphone e PC con lo stesso account.</p>
+  <div class="callout danger"><b>Non aprire porte sul router.</b>Tailscale serve proprio a evitarlo.</div>
+
+  <div class="check" data-g="2">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="c2-1"><span><code class="i">hello-world</code> risponde</span></label>
+    <label><input type="checkbox" id="c2-2"><span>n8n e Open WebUI si aprono dal PC</span></label>
+    <label><input type="checkbox" id="c2-3"><span>Si aprono dallo smartphone con il Wi-Fi spento, via Tailscale</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 3 -->
+<section class="view" id="v-guida-3" data-title="PC nuovo come nodo AI" data-grp="Guide passo passo" data-guide="3">
+  <h2>Guida 3: il PC nuovo come nodo AI, da Windows</h2>
+  <ol class="steps">
+    <li>Installa Ollama per Windows da <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>.</li>
+    <li>In PowerShell scarica un primo modello e provalo:
+      <div class="code"><pre>ollama run qwen3:14b --verbose</pre></div></li>
+    <li>Scrivi una richiesta. Poi, in un'altra finestra, <code class="i">ollama ps</code> deve indicare l'uso della GPU. Modelli più recenti si trovano nella <a href="https://ollama.com/library" target="_blank" rel="noopener">libreria</a>.</li>
+    <li>Per farlo raggiungere dal server: chiudi Ollama dall'area di notifica, aggiungi la variabile utente <code class="i">OLLAMA_HOST</code> = <code class="i">0.0.0.0:11434</code> e riaprilo (<a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a>).</li>
+    <li>In PowerShell <b>come amministratore</b>, permetti l'accesso solo al server:
+      <div class="code"><pre>New-NetFirewallRule -DisplayName "Ollama dal server" -Direction Inbound -Protocol TCP -LocalPort 11434 -RemoteAddress <span class="v" data-ip="srv"></span> -Action Allow</pre></div>
+      <p>Se Windows ti chiede di consentire Ollama sulla rete, <b>non autorizzare le reti pubbliche</b>. Una regola più ampia vanificherebbe il limite al solo server.</p></li>
+    <li>In Open WebUI, da amministratore: <b>Settings &gt; Connections</b>, indirizzo Ollama <code class="i">http://<span data-ip="pc"></span>:11434</code>.</li>
+  </ol>
+  <div class="callout"><b>Da ricordare</b>Per usarlo, il PC nuovo deve essere acceso e non in sospensione. Mentre giochi, gioco e modello si contendono la memoria video.</div>
+
+  <div class="check" data-g="3">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="c3-1"><span><code class="i">ollama ps</code> mostra la GPU</span></label>
+    <label><input type="checkbox" id="c3-2"><span>Da Open WebUI, anche dallo smartphone, risponde il modello del PC nuovo</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 4 -->
+<section class="view" id="v-guida-4" data-title="Primo workflow podcast" data-grp="Guide passo passo" data-guide="4">
+  <h2>Guida 4: il primo workflow del podcast</h2>
+  <p class="lead">Prima fallo funzionare a mano con uno script, poi lo automatizzi con n8n. <b>Lo script non è ancora stato provato sul tuo hardware.</b></p>
+
+  <h3>1 · Crea lo script sul server</h3>
+  <div class="code"><pre>mkdir -p ~/podcast &amp;&amp; cd ~/podcast
+nano trascrivi.py</pre></div>
+  <p>Incolla il codice qui sotto (l'IP del PC nuovo è già quello che hai inserito), salva con <kbd>Ctrl</kbd>+<kbd>O</kbd> ed esci con <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
+  <div class="code"><span class="lbl">trascrivi.py</span><pre>import json, urllib.request
+from faster_whisper import WhisperModel
+
+OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434/api/generate"  # IP del PC nuovo
+
+modello = WhisperModel("small", device="cpu", compute_type="int8")
+segmenti, _ = modello.transcribe("puntata.mp3", language="it")
+testo = "\n".join(f"[{int(s.start)//60:02d}:{int(s.start)%60:02d}] {s.text.strip()}" for s in segmenti)
+open("trascrizione.txt", "w").write(testo)
+
+prompt = "Dalla trascrizione scrivi in italiano: titolo, descrizione breve e capitoli con minutaggio. Non inventare nulla.\n\n" + testo
+dati = {"model": "qwen3:14b", "prompt": prompt, "stream": False, "options": {"num_ctx": 32768}}
+richiesta = urllib.request.Request(OLLAMA, json.dumps(dati).encode(), {"Content-Type": "application/json"})
+risposta = json.load(urllib.request.urlopen(richiesta))
+open("bozza.md", "w").write(risposta["response"])</pre></div>
+
+  <h3>2 · Copia un audio dal PC Windows</h3>
+  <p>Preferibilmente di pochi minuti per la prima prova.</p>
+  <div class="code"><pre>scp puntata.mp3 niky@<span class="v" data-ip="srv"></span>:podcast/</pre></div>
+
+  <h3>3 · Lancia la trascrizione sul server</h3>
+  <p>Dentro <code class="i">~/podcast</code>:</p>
+  <div class="code"><pre>sudo docker run --rm -v "$PWD":/work -w /work -v whisper_cache:/root/.cache python:3.12-slim sh -c "pip install faster-whisper &amp;&amp; python trascrivi.py"</pre></div>
+  <p>Ottieni <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code>. Per puntate lunghe il testo può superare il contesto del modello: in quel caso va diviso in parti.</p>
+
+  <div class="callout info"><b>Poi, nell'ordine</b>
+    <ol style="margin:4px 0 0;padding-left:20px">
+      <li>Cartella condivisa con Windows</li>
+      <li>Workflow n8n che parte al nuovo file</li>
+      <li>Una skill con il tuo stile</li>
+      <li>Claude per rifinire</li>
+    </ol>
+  </div>
+
+  <div class="check" data-g="4">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="c4-1"><span>Script creato e audio di prova copiato sul server</span></label>
+    <label><input type="checkbox" id="c4-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
+    <label><input type="checkbox" id="c4-3"><span>La bozza è sensata e non inventa nulla</span></label>
+  </div>
+</section>
+
+<!-- REGOLE -->
+<section class="view" id="v-regole" data-title="Regole, privacy e costi" data-grp="Da sapere">
+  <h2>Regole, privacy e costi</h2>
+  <div class="grid3">
+    <div class="card"><span class="tag">Autonomia</span>Libera su bozze, copie e ordinamento; <b>conferma per invii, pubblicazioni, cancellazioni e acquisti</b>.</div>
+    <div class="card"><span class="tag">Originali</span>Gli agenti lavorano su <b>copie</b>, con backup su un disco separato.</div>
+    <div class="card"><span class="tag">Clienti</span>Se i loro audio o testi vanno a Claude o ad altri servizi cloud, <b>diglielo prima</b>.</div>
+    <div class="card"><span class="tag">Claude</span>Con l'abbonamento puoi usare Claude Code e <code class="i">claude -p</code> entro i limiti del piano. Con l'API paghi a consumo.</div>
+  </div>
+  <h3>Prezzi API</h3>
+  <div class="tw"><table>
+    <tr><th>Modello (<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">listino API</a>, $ per milione di token)</th><th>Input</th><th>Output</th></tr>
+    <tr><td>Haiku 5.5 (prompt fino a 100.000 token)</td><td>0,10</td><td>0,50</td></tr>
+    <tr><td>Sonnet 5.6</td><td>2</td><td>10</td></tr>
+    <tr><td>Opus 5.6</td><td>4</td><td>20</td></tr>
+  </table></div>
+  <h3>Corrente, stima ipotetica</h3>
+  <div class="card">
+    <p style="margin-top:0">Un server che assorbe in media <b id="w">50</b> W consuma circa <b id="kwh">438</b> kWh l'anno. A <b id="eur-kwh">0,30</b> €/kWh sono circa <b id="eur">130</b> €.</p>
+    <div class="settings">
+      <label>Watt medi<input id="in-w" type="number" min="1" value="50"></label>
+      <label>€ per kWh<input id="in-p" type="number" min="0" step="0.01" value="0.30"></label>
+    </div>
+    <p style="margin-bottom:0;color:var(--mute);font-size:.9rem">Misura il consumo vero con una presa wattmetro.</p>
+  </div>
+</section>
+
+<div class="pager"><button id="prev">← Indietro</button><button id="next" class="p">Avanti →</button></div>
+</main>
+</div>
+
+<script>
+(function(){
+  var views=[].slice.call(document.querySelectorAll('section.view'));
+  var nav=document.getElementById('nav');
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var PFX='aif:';
+
+  // nav
+  var lastGrp='';
+  views.forEach(function(v,i){
+    var g=v.dataset.grp;
+    if(g!==lastGrp){var d=document.createElement('div');d.className='grp';d.textContent=g;nav.appendChild(d);lastGrp=g}
+    var b=document.createElement('button');b.type='button';b.dataset.id=v.id.slice(2);
+    var num=v.dataset.guide||'';
+    b.innerHTML='<span class="n">'+(num||'•')+'</span><span>'+v.dataset.title+'</span><span class="cnt"></span>';
+    b.onclick=function(){go(b.dataset.id)};
+    nav.appendChild(b);
+  });
+
+  function go(id,noHash){
+    var idx=views.findIndex(function(v){return v.id==='v-'+id});
+    if(idx<0){idx=0;id=views[0].id.slice(2)}
+    views.forEach(function(v,i){v.classList.toggle('on',i===idx)});
+    [].forEach.call(nav.querySelectorAll('button'),function(b){
+      if(b.dataset.id===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
+    if(!noHash&&location.hash!=='#'+id)location.hash=id;
+    var p=document.getElementById('prev'),n=document.getElementById('next');
+    p.style.visibility=idx===0?'hidden':'visible';
+    n.style.visibility=idx===views.length-1?'hidden':'visible';
+    p.onclick=function(){go(views[idx-1].id.slice(2))};
+    n.onclick=function(){go(views[idx+1].id.slice(2))};
+    if(idx>0)p.textContent='← '+views[idx-1].dataset.title;
+    if(idx<views.length-1)n.textContent=views[idx+1].dataset.title+' →';
+    window.scrollTo(0,0);
+    var cur=nav.querySelector('[aria-current]');if(cur&&cur.scrollIntoView&&innerWidth<=820)cur.scrollIntoView({inline:'center',block:'nearest'});
+  }
+  window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+
+  // IP
+  var ipSrv=document.getElementById('ip-srv'),ipPc=document.getElementById('ip-pc'),ipMirror=document.getElementById('ip-srv-2');
+  ['ip-srv','ip-pc'].forEach(function(id){var s=store.get(PFX+id);if(s)document.getElementById(id).value=s});
+  function paintIp(){
+    ipMirror.value=ipSrv.value;
+    [].forEach.call(document.querySelectorAll('[data-ip]'),function(e){
+      var val=(e.dataset.ip==='srv'?ipSrv.value:ipPc.value).trim();
+      e.textContent=val||(e.dataset.ip==='srv'?'IP-DEL-SERVER':'IP-PC-NUOVO');
+    });
+  }
+  ipSrv.addEventListener('input',function(){store.set(PFX+'ip-srv',ipSrv.value);paintIp()});
+  ipPc.addEventListener('input',function(){store.set(PFX+'ip-pc',ipPc.value);paintIp()});
+  ipMirror.addEventListener('input',function(){ipSrv.value=ipMirror.value;ipSrv.dispatchEvent(new Event('input',{bubbles:true}))});
+  paintIp();
+
+  // checklists + progress
+  var boxes=[].slice.call(document.querySelectorAll('.check input'));
+  function progress(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    var pct=boxes.length?Math.round(done/boxes.length*100):0;
+    document.getElementById('pct').textContent=done+'/'+boxes.length+' · '+pct+'%';
+    document.getElementById('bar').style.width=pct+'%';
+    [].forEach.call(document.querySelectorAll('section[data-guide]'),function(s){
+      var bs=[].slice.call(s.querySelectorAll('.check input'));
+      var d=bs.filter(function(b){return b.checked}).length;
+      var btn=nav.querySelector('[data-id="'+s.id.slice(2)+'"]');
+      btn.querySelector('.cnt').textContent=d+'/'+bs.length;
+      btn.classList.toggle('done',d===bs.length);
+    });
+  }
+  boxes.forEach(function(b){
+    b.checked=store.get(PFX+b.id)==='1';
+    b.addEventListener('change',function(){store.set(PFX+b.id,b.checked?'1':'0');progress()});
+  });
+  progress();
+  document.getElementById('reset').onclick=function(){
+    boxes.forEach(function(b){b.checked=false;store.set(PFX+b.id,'0')});progress();
+  };
+
+  // copy buttons
+  [].forEach.call(document.querySelectorAll('.code'),function(c){
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copia';
+    b.onclick=function(){
+      var text=c.querySelector('pre').textContent;
+      function ok(){b.textContent='Copiato ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copia';b.classList.remove('ok')},1600)}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(c.querySelector('pre'));
+        var s=getSelection();s.removeAllRanges();s.addRange(r);
+        b.textContent='Selezionato: Ctrl+C';setTimeout(function(){b.textContent='Copia'},2200);
+      }
+      try{navigator.clipboard.writeText(text).then(ok,fallback)}catch(e){fallback()}
+    };
+    c.appendChild(b);
+  });
+
+  // power calc
+  var iw=document.getElementById('in-w'),ip=document.getElementById('in-p');
+  var fmt=function(n,d){return n.toLocaleString('it-IT',{maximumFractionDigits:d})};
+  function calc(){
+    var w=parseFloat(iw.value)||0,p=parseFloat(ip.value)||0,k=w*24*365/1000;
+    document.getElementById('w').textContent=fmt(w,0);
+    document.getElementById('kwh').textContent=fmt(Math.round(k),0);
+    document.getElementById('eur-kwh').textContent=fmt(p,2);
+    document.getElementById('eur').textContent=fmt(Math.round(k*p),0);
+  }
+  iw.oninput=ip.oninput=calc;calc();
+
+  go(location.hash.slice(1)||views[0].id.slice(2),true);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
