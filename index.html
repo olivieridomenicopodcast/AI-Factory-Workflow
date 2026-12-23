@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Factory di Niky: quadro e guida di installazione</title>
-<meta name="claude:search" content="Guida interattiva passo passo per costruire un home server AI: Ubuntu Server su un vecchio PC, Docker, n8n, Open WebUI, Tailscale, Ollama su un PC nuovo e un primo workflow di trascrizione podcast. Ha menu per sezioni, checklist spuntabili con barra di avanzamento, comandi con pulsante Copia e campi per inserire i propri indirizzi IP.">
+<meta name="claude:search" content="Guida interattiva passo passo per costruire un home server AI: Fedora Workstation su un vecchio PC con Claude Code installato, Tailscale, Docker, n8n, Open WebUI, Ollama su un PC nuovo e automazioni per video e podcast. Ha menu per sezioni, checklist spuntabili con barra di avanzamento, comandi con pulsante Copia e campi per inserire i propri indirizzi IP.">
 <style>
 :root{
   --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --mute:#6b6a64; --line:#e4e2da;
@@ -143,7 +143,7 @@ ul.tight li{margin:4px 0}
   <div class="grid3">
     <div class="card"><span class="tag">Server</span><h4>Vecchio PC</h4>Sempre acceso: riceve i file, lancia le automazioni e ospita l'interfaccia web.</div>
     <div class="card"><span class="tag">Nodo AI</span><h4>PC nuovo</h4>Fa girare i modelli sulla RX 9060 XT, anche da Windows.</div>
-    <div class="card"><span class="tag">Claude</span><h4>Nel cloud</h4>Interviene solo per ragionamenti complessi, codice e revisione.</div>
+    <div class="card"><span class="tag">Claude Code</span><h4>Vive sul server</h4>Lo raggiungi da tutti i dispositivi: ti aiuta a installare, provare e correggere. I modelli di Claude restano nel cloud.</div>
     <div class="card"><span class="tag">Primo esperimento</span><h4>Linked Landscapes</h4>Metti nella cartella il video con tutte le take: ottieni il reel con l'ultima take e la didascalia.</div>
     <div class="card"><span class="tag">Secondo esperimento</span><h4>Una puntata</h4>Metti dentro l'audio e ottieni trascrizione, capitoli e descrizione.</div>
   </div>
@@ -171,7 +171,7 @@ ul.tight li{margin:4px 0}
   <div class="diag" role="img" aria-label="Schema: tu dal browser arrivi al server; il server parla con il PC nuovo e con Claude nel cloud">
     <div class="box"><b>Tu, da PC o smartphone</b><span>browser; da fuori casa con Tailscale</span></div>
     <div class="arrow"></div>
-    <div class="box main"><b>Server: vecchio PC, Ubuntu</b>n8n, Open WebUI, cartelle<br>taglio video e trascrizione audio<br><span>sempre acceso</span></div>
+    <div class="box main"><b>Server: vecchio PC, Fedora</b>Claude Code, n8n, Open WebUI<br>cartelle, taglio video, trascrizione<br><span>sempre acceso</span></div>
     <div class="arrow"></div>
     <div class="split">
       <div class="box"><b>Nodo AI: PC nuovo, Windows</b>Ollama sulla RX 9060 XT<br><span>solo quando è acceso</span></div>
@@ -184,7 +184,7 @@ ul.tight li{margin:4px 0}
     <tr><td>Scheda video</td><td>GTX 1660 Super 6 GB</td><td>RX 9060 XT 16 GB</td></tr>
     <tr><td>RAM</td><td>8 GB</td><td>32 GB</td></tr>
     <tr><td>Disco</td><td>SSD 512 GB</td><td>NVMe 1 TB</td></tr>
-    <tr><td>Sistema</td><td>Ubuntu Server</td><td>Windows 11 Pro</td></tr>
+    <tr><td>Sistema</td><td>Fedora Workstation</td><td>Windows 11 Pro</td></tr>
   </table></div>
   <p>Gli 8 GB del server bastano per iniziare. Passa a 16 GB se la memoria si riempie; 32 GB oggi non sono una priorità. La 1660 Super dovrebbe funzionare con Ollama: la <a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">pagina hardware</a> chiede compute capability 5.0 o superiore, pur non citandola per nome.</p>
 </section>
@@ -199,10 +199,10 @@ ul.tight li{margin:4px 0}
     <tr><td>La 9060 XT è supportata su Linux</td><td>Confermato, con <a href="https://rocm.docs.amd.com/" target="_blank" rel="noopener">driver ROCm 7</a></td><td>Valido se un giorno passi a Linux</td></tr>
     <tr><td>Portare subito il server a 32 GB</td><td>Non serve per i primi servizi</td><td>Aspetta di vedere il consumo reale</td></tr>
     <tr><td>Installare PostgreSQL</td><td>All'inizio n8n funziona con il suo database interno</td><td>Rimandalo</td></tr>
-    <tr><td>Ubuntu 24.04 e 26.04, a seconda del messaggio</td><td>Per il server la LTS attuale è la <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener">26.04.1</a></td><td><b>Usa la 26.04.1</b></td></tr>
+    <tr><td>Ubuntu Server sul vecchio PC</td><td>Il tuo amico consiglia Fedora con interfaccia grafica: funziona, ma i comandi cambiano (<code class="i">dnf</code> al posto di <code class="i">apt</code>) e il desktop usa RAM</td><td><b>Scelta fatta: Fedora Workstation</b></td></tr>
     <tr><td>Claude si collega via API a consumo</td><td>È una delle due strade: anche <code class="i">claude -p</code> <a href="https://code.claude.com/docs" target="_blank" rel="noopener">usa i limiti dell'abbonamento</a></td><td>Scegli in base all'uso</td></tr>
   </table></div>
-  <div class="callout info"><b>Sul consiglio del tuo amico</b>Linux è comodo per i servizi sempre accesi, e quelli staranno sul server. Se la prova su Windows è troppo lenta o instabile, allora valuti il dual boot.</div>
+  <div class="callout info"><b>Sul consiglio del tuo amico</b>Linux è comodo per i servizi sempre accesi, e quelli staranno sul server (Fedora, con Claude Code installato subito). Se la prova su Windows è troppo lenta o instabile, allora valuti il dual boot sul PC nuovo.</div>
   <div class="callout"><b>Garanzia</b>Prima di aprire il PC nuovo o toccare le partizioni, chiedi per iscritto al negozio cosa coprono i sigilli.</div>
 </section>
 
@@ -210,59 +210,58 @@ ul.tight li{margin:4px 0}
 <section class="view" id="v-guida-0" data-title="Cosa ti serve" data-grp="Guide passo passo" data-guide="0">
   <h2>Guida 0: cosa ti serve prima di iniziare</h2>
   <p class="lead">Metti insieme tutto questo <b>prima</b> di toccare il vecchio PC, così non resti a metà strada con il server spento e una chiavetta che manca.</p>
-  <div class="callout info"><b>Non serve tutto subito</b>Per le Guide 1-3 bastano hardware, programmi da scaricare e account. Il resto (video di prova, audio, gusto.md) lo prepari quando arrivi alla Guida 4 o 6.</div>
+  <div class="callout info"><b>Non serve tutto subito</b>Per le Guide 1 e 2 bastano hardware, Fedora Media Writer, l'abbonamento Claude, Tailscale e il router. Il resto (video di prova, audio, gusto.md) lo prepari quando ci arrivi.</div>
   <div class="callout danger"><b>Il vecchio PC verrà cancellato</b>La Guida 1 formatta tutto il disco. Salva prima ciò che vuoi tenere, su un disco separato.</div>
   <div class="check" data-g="0">
     <h5>Hardware</h5>
-    <label><input type="checkbox" id="c0-1"><span><b>Vecchio PC</b> (Ryzen 5 3600, 8 GB, SSD 512 GB): diventerà il server. <b>Verrà cancellato.</b> <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-2"><span><b>PC nuovo</b> (Ryzen 5 7500X3D, RX 9060 XT, Windows 11): resta com'è <small style="color:var(--mute)">· Guida 3</small></span></label>
-    <label><input type="checkbox" id="c0-3"><span><b>Chiavetta USB da almeno 8 GB</b>, vuota o da cancellare: la formatta Rufus da sola <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-4"><span><b>Monitor e tastiera</b> da collegare al vecchio PC, solo durante l'installazione <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-5"><span><b>Cavo Ethernet</b> dal vecchio PC al router (il server non va in Wi-Fi) <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-6"><span><b>Un disco o una chiavetta separata</b> per il backup dei file importanti prima di cancellare il vecchio PC <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <h5>Da scaricare e installare (dal PC Windows)</h5>
-    <label><input type="checkbox" id="c0-7"><span><b>ISO di Ubuntu Server 26.04.1 LTS</b> da ubuntu.com/download/server (file grande: qualche GB) <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-8"><span><b>Rufus</b> per scrivere la ISO sulla chiavetta <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-9"><span><b>Ollama per Windows</b> da ollama.com, più circa 9 GB di spazio libero per il primo modello (<code class="i">qwen3:14b</code>) <small style="color:var(--mute)">· Guida 3</small></span></label>
-    <label><input type="checkbox" id="c0-10"><span><b>PowerShell</b> (già in Windows 11): ci scrivi i comandi <code class="i">ssh</code> e <code class="i">scp</code> <small style="color:var(--mute)">· Guide 1-4</small></span></label>
+    <label><input type="checkbox" id="k0-1"><span><b>Vecchio PC</b> (Ryzen 5 3600, 8 GB, SSD 512 GB): diventa il server. <b>Verrà cancellato.</b> <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-2"><span><b>PC nuovo</b> (Ryzen 5 7500X3D, RX 9060 XT, Windows 11): resta com'è <small style="color:var(--mute)">· Guida 4</small></span></label>
+    <label><input type="checkbox" id="k0-3"><span><b>Chiavetta USB da almeno 8 GB</b>: verrà cancellata e riscritta dal programma di Fedora <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-4"><span><b>Monitor, tastiera e mouse</b> per il vecchio PC: con Fedora desktop li usi anche per il primo accesso a Claude <small style="color:var(--mute)">· Guide 1-2</small></span></label>
+    <label><input type="checkbox" id="k0-5"><span><b>Cavo Ethernet</b> dal vecchio PC al router (il server non va in Wi-Fi) <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-6"><span><b>Un disco o una chiavetta separata</b> per il backup dei file importanti prima di cancellare il vecchio PC <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <h5>Da scaricare e installare</h5>
+    <label><input type="checkbox" id="k0-7"><span><b>Fedora Media Writer</b> (dal PC Windows) da fedoraproject.org/workstation: scarica Fedora Workstation e la scrive sulla chiavetta <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-8"><span><b>PowerShell</b> (già in Windows 11): ci scrivi i comandi <code class="i">ssh</code> e <code class="i">scp</code> <small style="color:var(--mute)">· Guide 1-7</small></span></label>
+    <label><input type="checkbox" id="k0-9"><span><b>Ollama per Windows</b> da ollama.com, più circa 9 GB di spazio libero per il primo modello (<code class="i">qwen3:14b</code>) <small style="color:var(--mute)">· Guida 4</small></span></label>
+    <label><input type="checkbox" id="k0-10"><span><b>Un'app SSH sullo smartphone</b> (per esempio Termius), per parlare con Claude Code dal telefono <small style="color:var(--mute)">· Guida 2</small></span></label>
     <h5>Account e accessi</h5>
-    <label><input type="checkbox" id="c0-11"><span><b>Accesso al router</b> (indirizzo e password di amministrazione) per fissare l'IP del server con la prenotazione DHCP <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="c0-12"><span><b>Account Tailscale</b> (gratuito) e la sua app su smartphone e PC, per usare tutto da fuori casa <small style="color:var(--mute)">· Guida 2</small></span></label>
-    <label><input type="checkbox" id="c0-13"><span><b>Password lunga</b> per l'utente <code class="i">niky</code> del server: scrivila in un posto sicuro <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-11"><span><b>Abbonamento Claude</b>: Claude Code vive sul server e ti serve per accedere <small style="color:var(--mute)">· Guida 2</small></span></label>
+    <label><input type="checkbox" id="k0-12"><span><b>Accesso al router</b> (indirizzo e password di amministrazione) per fissare l'IP del server con la prenotazione DHCP <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-13"><span><b>Account Tailscale</b> (gratuito) e la sua app su smartphone e PC, per usare tutto da fuori casa <small style="color:var(--mute)">· Guida 2</small></span></label>
+    <label><input type="checkbox" id="k0-14"><span><b>Password lunga</b> per l'utente <code class="i">niky</code> del server: scrivila in un posto sicuro <small style="color:var(--mute)">· Guida 1</small></span></label>
     <h5>Informazioni da annotare mentre procedi</h5>
-    <label><input type="checkbox" id="c0-14"><span><b>IP del server</b> e <b>IP del PC nuovo</b>: scrivili nella sezione "In breve" e la guida compila i comandi per te <small style="color:var(--mute)">· Guide 1-6</small></span></label>
-    <label><input type="checkbox" id="c0-15"><span><b>La lista di ciò che vuoi salvare</b> dal vecchio PC: foto, progetti, salvataggi di gioco, licenze <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="k0-15"><span><b>IP del server</b> e <b>IP del PC nuovo</b>: scrivili nella sezione "In breve" e la guida compila i comandi per te <small style="color:var(--mute)">· Guide 1-7</small></span></label>
+    <label><input type="checkbox" id="k0-16"><span><b>La lista di ciò che vuoi salvare</b> dal vecchio PC: foto, progetti, salvataggi di gioco, licenze <small style="color:var(--mute)">· Guida 1</small></span></label>
     <h5>Per gli esperimenti</h5>
-    <label><input type="checkbox" id="c0-16"><span><b>Un video corto di Linked Landscapes</b> con almeno due take (anche 1-2 minuti), verticale <small style="color:var(--mute)">· Guida 4</small></span></label>
-    <label><input type="checkbox" id="c0-17"><span><b>Un audio breve di un podcast</b> (pochi minuti) per la prova <small style="color:var(--mute)">· Guida 5</small></span></label>
-    <label><input type="checkbox" id="c0-18"><span><b>Il file gusto.md</b> compilato insieme a Rodolfo: che umorismo avete, esempi giusti e sbagliati <small style="color:var(--mute)">· Guida 6</small></span></label>
+    <label><input type="checkbox" id="k0-17"><span><b>Un video corto di Linked Landscapes</b> con almeno due take (anche 1-2 minuti), verticale <small style="color:var(--mute)">· Guida 5</small></span></label>
+    <label><input type="checkbox" id="k0-18"><span><b>Un audio breve di un podcast</b> (pochi minuti) per la prova <small style="color:var(--mute)">· Guida 6</small></span></label>
+    <label><input type="checkbox" id="k0-19"><span><b>Il file gusto.md</b> compilato insieme a Rodolfo: che umorismo avete, esempi giusti e sbagliati <small style="color:var(--mute)">· Guida 7</small></span></label>
     <h5>Facoltativi</h5>
-    <label><input type="checkbox" id="c0-19"><span><b>Abbonamento Claude</b>, solo se vuoi che il server possa usare Claude. Si può rinunciare mettendo <code class="i">CLAUDE_OK = False</code> <small style="color:var(--mute)">· Guida 6</small></span></label>
-    <label><input type="checkbox" id="c0-20"><span><b>Presa wattmetro</b> per misurare il consumo reale del server <small style="color:var(--mute)">· Regole e costi</small></span></label>
-    <label><input type="checkbox" id="c0-21"><span><b>Più RAM per il server</b> (16 GB): solo se la memoria si riempie davvero <small style="color:var(--mute)">· dopo</small></span></label>
+    <label><input type="checkbox" id="k0-20"><span><b>Presa wattmetro</b> per misurare il consumo reale del server <small style="color:var(--mute)">· Regole e costi</small></span></label>
+    <label><input type="checkbox" id="k0-21"><span><b>Più RAM per il server</b> (16 GB): solo se la memoria si riempie davvero <small style="color:var(--mute)">· dopo</small></span></label>
   </div>
   <p style="color:var(--mute);font-size:.9rem">Una spunta qui significa "ce l'ho". Le caselle contano nell'avanzamento in alto.</p>
 </section>
 
 <!-- GUIDA 1 -->
-<section class="view" id="v-guida-1" data-title="Ubuntu Server" data-grp="Guide passo passo" data-guide="1">
-  <h2>Guida 1: Ubuntu Server sul vecchio PC</h2>
+<section class="view" id="v-guida-1" data-title="Fedora sul vecchio PC" data-grp="Guide passo passo" data-guide="1">
+  <h2>Guida 1: Fedora Workstation sul vecchio PC</h2>
   <div class="callout danger"><b>Attenzione: cancella tutto</b>L'installazione cancella tutto il disco del vecchio PC. Prima copia altrove ciò che vuoi tenere, comprese foto, progetti, salvataggi e licenze.</div>
+  <div class="callout"><b>Comandi non provati su Fedora</b>I passaggi di questa guida e delle successive sono presi dalla documentazione ufficiale, ma <b>non ho potuto provarli su un vero Fedora</b>. I nomi dei menu dell'installer cambiano da una versione all'altra: se qualcosa non torna, incolla l'errore a Claude Code (dalla Guida 2) o a me e lo sistemiamo.</div>
 
   <h3>Cosa ti serve</h3>
   <ul class="tight">
     <li>Chiavetta USB da almeno 8 GB (verrà cancellata).</li>
-    <li>Monitor e tastiera sul vecchio PC, solo per l'installazione.</li>
+    <li>Monitor, tastiera e mouse sul vecchio PC.</li>
     <li>Cavo Ethernet fino al router.</li>
   </ul>
 
   <h3>Prepara la chiavetta (dal PC Windows)</h3>
   <ol class="steps">
-    <li>Scarica la ISO da <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener">ubuntu.com/download/server</a>: Ubuntu Server 26.04.1 LTS.</li>
-    <li>Scarica <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> e aprilo.</li>
-    <li>Scegli la chiavetta, poi la ISO.</li>
-    <li>Imposta schema partizione <b>GPT</b> e sistema di destinazione <b>UEFI</b>.</li>
-    <li>Premi Avvia e accetta la modalità consigliata.</li>
+    <li>Vai su <a href="https://fedoraproject.org/workstation/download" target="_blank" rel="noopener">fedoraproject.org/workstation/download</a> e scarica <b>Fedora Media Writer</b> per Windows.</li>
+    <li>Aprilo e scegli <b>Fedora Workstation</b> (la versione stabile più recente).</li>
+    <li>Scegli la chiavetta e avvia la scrittura. Aspetta la fine: il programma scarica Fedora e lo scrive da solo.</li>
   </ol>
 
   <h3>BIOS del vecchio PC (Gigabyte B450M S2H V2)</h3>
@@ -276,57 +275,143 @@ ul.tight li{margin:4px 0}
 
   <h3>Installazione</h3>
   <ol class="steps">
+    <li>Avvia Fedora Workstation dalla chiavetta e scegli l'opzione per <b>installarlo sul disco</b>.</li>
     <li>Lingua: <b>English</b> va benissimo, i messaggi di errore si cercano più facilmente. Tastiera: <b>Italian</b>.</li>
-    <li>Tipo: <b>Ubuntu Server</b> (non minimized).</li>
-    <li>Rete: lascia DHCP e segnati l'indirizzo IP mostrato.</li>
-    <li>Disco: <b>Use an entire disk</b>, scegliendo l'SSD da 512 GB.</li>
-    <li>Nel riepilogo controlla <code class="i">ubuntu-lv</code>: spesso usa solo una parte del disco. Modificalo e assegna la dimensione massima.</li>
-    <li>Profilo: nome server <code class="i">aifactory</code>, utente <code class="i">niky</code>, password lunga.</li>
-    <li>Spunta <b>Install OpenSSH server</b>.</li>
-    <li>Nella lista dei software extra non selezionare nulla, neanche Docker.</li>
-    <li>Alla fine riavvia e togli la chiavetta.</li>
+    <li>Disco: scegli l'SSD da 512 GB e l'opzione che <b>usa tutto il disco</b> (partizionamento automatico).</li>
+    <li>Utente: nome <code class="i">niky</code>, da impostare come <b>amministratore</b>, con una password lunga.</li>
+    <li>Avvia l'installazione. Alla fine riavvia e togli la chiavetta.</li>
   </ol>
 
-  <h3>Primo collegamento (da Windows, PowerShell)</h3>
-  <p>Scrivi il tuo IP nel campo qui sotto. La password la chiede il terminale.</p>
-  <div class="settings"><label>IP del server<input class="ipmirror" data-for="ip-srv" id="ip-srv-2" inputmode="decimal" autocomplete="off"></label></div>
-  <div class="code"><pre>ssh niky@<span class="v" data-ip="srv"></span>
-sudo apt update &amp;&amp; sudo apt full-upgrade -y
+  <h3>Primo avvio (davanti al monitor)</h3>
+  <ol class="steps">
+    <li>Segui la procedura iniziale di Fedora. Non serve nessun account online.</li>
+    <li>Apri il programma <b>Terminal</b> e dai questi comandi (ti chiede la password):
+      <div class="code"><pre>sudo dnf upgrade -y
 sudo timedatectl set-timezone Europe/Rome
+sudo hostnamectl set-hostname aifactory
+sudo systemctl enable --now sshd
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 sudo reboot</pre></div>
-  <p>Poi nel router cerca <b>prenotazione DHCP</b> e fissa quell'IP al server. Da ora monitor e tastiera non servono più.</p>
+      <p>Cosa fanno: aggiornano il sistema, impostano l'ora, danno al server il nome <code class="i">aifactory</code>, abilitano l'accesso da remoto con <code class="i">ssh</code>, e <b>impediscono al server di andare in sospensione</b> (Fedora desktop lo fa da solo, e un server sospeso non risponde più).</p></li>
+    <li>Dopo il riavvio: <b>Settings &gt; Network</b>, clicca l'ingranaggio accanto alla connessione via cavo e segnati l'indirizzo <b>IPv4</b>. Scrivilo qui sotto.</li>
+  </ol>
+  <div class="callout info"><b>Non installare i driver NVIDIA</b>La GTX 1660 Super del server non serve: l'AI gira sul PC nuovo. I driver standard di Fedora bastano per vedere il desktop.</div>
+
+  <h3>Collegati da Windows e fissa l'IP</h3>
+  <div class="settings"><label>IP del server<input class="ipmirror" data-for="ip-srv" id="ip-srv-2" inputmode="decimal" autocomplete="off"></label></div>
+  <p>Da PowerShell sul PC Windows (la password la chiede il terminale):</p>
+  <div class="code"><pre>ssh niky@<span class="v" data-ip="srv"></span></pre></div>
+  <p>Se non si collega, sul server apri il firewall per ssh e riprova:</p>
+  <div class="code"><pre>sudo firewall-cmd --add-service=ssh --permanent
+sudo firewall-cmd --reload</pre></div>
+  <p>Poi nel router cerca <b>prenotazione DHCP</b> e fissa quell'IP al server, così non cambia mai. Da ora puoi lavorare dal PC con <code class="i">ssh</code>, senza tornare al monitor del server.</p>
+
+  <div class="callout"><b>Se la RAM scarseggia</b>Con 8 GB l'interfaccia grafica ne usa una parte. Se più avanti serve, puoi avviare il server senza desktop con <code class="i">sudo systemctl set-default multi-user.target</code> (si annulla con <code class="i">graphical.target</code>).</div>
 
   <div class="check" data-g="1">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="c1-1"><span>Mi collego al server con <code class="i">ssh</code> dal PC Windows</span></label>
-    <label><input type="checkbox" id="c1-2"><span>L'IP è fissato nel router</span></label>
-    <label><input type="checkbox" id="c1-3"><span><code class="i">df -h /</code> mostra quasi tutto il disco</span></label>
+    <label><input type="checkbox" id="k1-1"><span>Fedora parte dal vecchio PC e il desktop si apre</span></label>
+    <label><input type="checkbox" id="k1-2"><span>Mi collego al server con <code class="i">ssh</code> dal PC Windows</span></label>
+    <label><input type="checkbox" id="k1-3"><span>L'IP è fissato nel router</span></label>
+    <label><input type="checkbox" id="k1-4"><span>Dopo qualche minuto di inattività il server non si sospende: <code class="i">ssh</code> risponde ancora</span></label>
   </div>
 </section>
 
 <!-- GUIDA 2 -->
-<section class="view" id="v-guida-2" data-title="Servizi sul server" data-grp="Guide passo passo" data-guide="2">
-  <h2>Guida 2: i servizi sul server</h2>
-  <p class="lead">Tutti i comandi vanno dati nella finestra <code class="i">ssh</code>, un blocco alla volta.</p>
+<section class="view" id="v-guida-2" data-title="Claude Code sul server" data-grp="Guide passo passo" data-guide="2">
+  <h2>Guida 2: Claude Code vive sul server</h2>
+  <p class="lead">Da qui in poi lavori con Claude Code direttamente sul server, da qualsiasi dispositivo. Ti aiuta a installare il resto, provare gli script sul vero hardware e correggere gli errori.</p>
+  <div class="callout"><b>Prima di tutto</b>Serve un <b>abbonamento Claude</b> che includa Claude Code, oppure una chiave API. Se l'installazione è cambiata, controlla la <a href="https://code.claude.com/docs" target="_blank" rel="noopener">documentazione ufficiale</a>: i comandi qui sotto non li ho provati sul tuo server.</div>
+
+  <h3>1 · Tailscale: raggiungi il server da ovunque</h3>
+  <p>Dalla <a href="https://tailscale.com/kb/1031/install-linux" target="_blank" rel="noopener">guida Linux</a>, sul server (via <code class="i">ssh</code>):</p>
+  <div class="code"><pre>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</pre></div>
+  <p>Apri il link che compare e accedi. Installa l'app anche su smartphone e PC con lo stesso account.</p>
+  <div class="callout danger"><b>Non aprire porte sul router.</b>Tailscale serve proprio a evitarlo.</div>
+
+  <h3>2 · Installa Claude Code</h3>
+  <div class="code"><pre>curl -fsSL https://claude.ai/install.sh | bash
+claude --version</pre></div>
+  <p>Se il comando <code class="i">claude</code> non viene trovato, chiudi e riapri il terminale (o rifai <code class="i">ssh</code>).</p>
+
+  <h3>3 · Il primo accesso (davanti al monitor del server)</h3>
+  <p>Per il login serve un browser: usa il <b>Terminal sul desktop di Fedora</b>, davanti al monitor del server. È il vantaggio dell'interfaccia grafica.</p>
+  <div class="code"><pre>mkdir -p ~/lavoro &amp;&amp; cd ~/lavoro
+claude</pre></div>
+  <p>Segui le istruzioni a schermo e accedi con il tuo account Claude. Da quel momento non serve più il monitor.</p>
+
+  <h3>4 · Sessioni che restano aperte: tmux</h3>
+  <p>Con <b>tmux</b> la sessione di Claude resta viva sul server anche se chiudi il PC o perdi la connessione.</p>
+  <div class="code"><pre>sudo dnf install -y tmux
+cd ~/lavoro
+tmux new -A -s lavoro</pre></div>
+  <p>Dentro tmux lancia <code class="i">claude</code>. Per uscire senza chiudere: <kbd>Ctrl</kbd>+<kbd>B</kbd>, poi <kbd>D</kbd>. Per rientrare, dallo stesso o da un altro dispositivo, rilancia <code class="i">tmux new -A -s lavoro</code>.</p>
+
+  <h3>5 · Spiega a Claude chi sei e cosa può fare</h3>
+  <p>Questo file viene letto in automatico quando avvii Claude Code in questa cartella: è il posto giusto per hardware e regole.</p>
+  <div class="code"><pre>nano ~/lavoro/CLAUDE.md</pre></div>
+  <div class="code"><span class="lbl">CLAUDE.md</span><pre># AI Factory di Niky: il server di casa
+
+## Dove sei
+Sei Claude Code e vivi su questo server: Fedora Workstation, Ryzen 5 3600,
+GTX 1660 Super 6 GB (non usata per l'AI), 8 GB di RAM, SSD 512 GB. Utente: niky.
+Il PC nuovo (Windows 11, Ryzen 5 7500X3D, RX 9060 XT 16 GB, 32 GB di RAM)
+esegue Ollama e risponde solo quando è acceso.
+
+## Cosa c'è
+- Docker, n8n (porta 5678), Open WebUI (porta 3000), Tailscale.
+- ~/linked: automazione dei video di Linked Landscapes.
+- ~/podcast: workflow del podcast.
+
+## Regole
+- Libero su bozze, copie e ordinamento.
+- Chiedi conferma prima di: cancellare, inviare, pubblicare, spendere,
+  aprire porte sul router, toccare partizioni o il firewall.
+- Non lavorare mai sugli originali: usa copie.
+- Non mandare a servizi cloud audio o testi di clienti senza chiedere.
+- Spiegami in italiano semplice: non sono un tecnico di Linux.
+- Dopo ogni passo dimmi come verificare che ha funzionato.</pre></div>
+
+  <h3>6 · Il primo messaggio da scrivere a Claude</h3>
+  <p>Incollalo dentro Claude Code (sul server, in tmux):</p>
+  <div class="code"><span class="lbl">primo messaggio</span><pre>Ciao! Sono Niky. Stiamo costruendo la mia "AI Factory" su questo server.
+Leggi CLAUDE.md. Poi: 1) controlla lo stato del sistema (RAM, disco, rete,
+nome del server, Tailscale); 2) dimmi cosa manca per installare Docker, n8n e
+Open WebUI su questo Fedora; 3) proponimi il primo passo e aspetta il mio ok
+prima di lanciare comandi che modificano il sistema.</pre></div>
+
+  <h3>7 · Collegati da tutti gli altri dispositivi</h3>
+  <ul class="tight">
+    <li><b>PC Windows:</b> in PowerShell <code class="i">ssh niky@aifactory</code>, poi <code class="i">tmux new -A -s lavoro</code>.</li>
+    <li><b>Smartphone:</b> con Tailscale acceso, apri l'app SSH e collegati a <code class="i">aifactory</code> con utente <code class="i">niky</code>. Poi lo stesso comando tmux.</li>
+    <li>Se il nome <code class="i">aifactory</code> non si risolve, usa l'IP Tailscale del server: lo vedi con <code class="i">tailscale ip -4</code> sul server.</li>
+  </ul>
+  <div class="callout"><b>Claude Code può lanciare comandi sul server</b>Lascia attive le richieste di conferma e <b>non attivare le modalità che saltano i permessi</b>. Le regole di <code class="i">CLAUDE.md</code> sono una guida, non una protezione: se un comando ti sembra pericoloso, rispondi di no.</div>
+
+  <div class="check" data-g="2">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="k2-1"><span>Tailscale è attivo su server, PC e smartphone</span></label>
+    <label><input type="checkbox" id="k2-2"><span><code class="i">claude</code> parte sul server e ho fatto il login</span></label>
+    <label><input type="checkbox" id="k2-3"><span>Chiudo la finestra, rientro e la sessione tmux è ancora lì</span></label>
+    <label><input type="checkbox" id="k2-4"><span>Dallo smartphone, con il Wi-Fi spento, parlo con Claude sul server</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 3 -->
+<section class="view" id="v-guida-3" data-title="Servizi sul server" data-grp="Guide passo passo" data-guide="3">
+  <h2>Guida 3: i servizi sul server</h2>
+  <p class="lead">Tutti i comandi vanno dati nella finestra <code class="i">ssh</code> (o nel tmux di Claude Code), un blocco alla volta. Puoi anche chiedere a Claude Code di farli con te.</p>
 
   <h3>1 · Docker</h3>
-  <p>Sono i comandi della <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener">guida ufficiale</a>.</p>
-  <div class="code"><pre>sudo apt update
-sudo apt install -y ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release &amp;&amp; echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
-sudo apt update
-sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo docker run hello-world</pre></div>
+  <p>Comandi per Fedora, dalla <a href="https://docs.docker.com/engine/install/fedora/" target="_blank" rel="noopener">guida ufficiale</a>. Se un comando dà errore (Docker a volte tarda a supportare l'ultima versione di Fedora), incolla l'errore a Claude Code.</p>
+  <div class="code"><pre>sudo dnf -y install dnf-plugins-core
+sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
+sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+sudo docker run hello-world
+sudo usermod -aG docker niky</pre></div>
+  <p>L'ultimo comando permette all'utente <code class="i">niky</code> di usare Docker senza <code class="i">sudo</code> dopo il prossimo accesso: esci con <code class="i">exit</code> e rientra con <code class="i">ssh</code>. Chi è nel gruppo <code class="i">docker</code> ha di fatto i permessi di amministratore: va bene su un server di casa, ma tienilo presente.</p>
 
   <h3>2 · n8n</h3>
   <p>Basato sulle variabili della <a href="https://docs.n8n.io/hosting/configuration/environment-variables/" target="_blank" rel="noopener">documentazione n8n</a>.</p>
@@ -336,29 +421,27 @@ sudo docker run -d --name n8n --restart unless-stopped -p 5678:5678 -e GENERIC_T
   <div class="callout"><b>Avviso sul "secure cookie"?</b>È perché usi http. In rete di casa puoi ricreare il container aggiungendo <code class="i">-e N8N_SECURE_COOKIE=false</code>.</div>
 
   <h3>3 · Open WebUI</h3>
-  <p>Basato sul <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a>. L'indirizzo di Ollama lo aggiungi dopo, nella Guida 3.</p>
+  <p>Basato sul <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a>. L'indirizzo di Ollama lo aggiungi dopo, nella Guida 4.</p>
   <div class="code"><pre>KEY=$(openssl rand -hex 32)
 sudo docker run -d --name open-webui --restart always -p 3000:8080 -e WEBUI_SECRET_KEY=$KEY -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main</pre></div>
   <p>Apri <code class="i">http://<span data-ip="srv"></span>:3000</code> e crea subito l'account amministratore.</p>
 
-  <h3>4 · Accesso da fuori casa: Tailscale</h3>
-  <p>Dalla <a href="https://tailscale.com/kb/1031/install-linux" target="_blank" rel="noopener">guida Linux</a>:</p>
-  <div class="code"><pre>curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up</pre></div>
-  <p>Apri il link che compare e accedi. Installa l'app anche su smartphone e PC con lo stesso account.</p>
-  <div class="callout danger"><b>Non aprire porte sul router.</b>Tailscale serve proprio a evitarlo.</div>
+  <div class="callout"><b>Se dal PC non si apre la pagina</b>Il firewall di Fedora può bloccare le porte. Apri solo queste due, e <b>mai sul router</b>:
+    <div class="code"><pre>sudo firewall-cmd --add-port=5678/tcp --add-port=3000/tcp --permanent
+sudo firewall-cmd --reload</pre></div></div>
 
-  <div class="check" data-g="2">
+  <div class="check" data-g="3">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="c2-1"><span><code class="i">hello-world</code> risponde</span></label>
-    <label><input type="checkbox" id="c2-2"><span>n8n e Open WebUI si aprono dal PC</span></label>
-    <label><input type="checkbox" id="c2-3"><span>Si aprono dallo smartphone con il Wi-Fi spento, via Tailscale</span></label>
+    <label><input type="checkbox" id="k3-1"><span><code class="i">hello-world</code> risponde</span></label>
+    <label><input type="checkbox" id="k3-2"><span><code class="i">docker ps</code> funziona senza <code class="i">sudo</code> dopo aver rifatto l'accesso</span></label>
+    <label><input type="checkbox" id="k3-3"><span>n8n e Open WebUI si aprono dal PC</span></label>
+    <label><input type="checkbox" id="k3-4"><span>Si aprono dallo smartphone con il Wi-Fi spento, via Tailscale</span></label>
   </div>
 </section>
 
-<!-- GUIDA 3 -->
-<section class="view" id="v-guida-3" data-title="PC nuovo come nodo AI" data-grp="Guide passo passo" data-guide="3">
-  <h2>Guida 3: il PC nuovo come nodo AI, da Windows</h2>
+<!-- GUIDA 4 -->
+<section class="view" id="v-guida-4" data-title="PC nuovo come nodo AI" data-grp="Guide passo passo" data-guide="4">
+  <h2>Guida 4: il PC nuovo come nodo AI, da Windows</h2>
   <ol class="steps">
     <li>Installa Ollama per Windows da <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>.</li>
     <li>In PowerShell scarica un primo modello e provalo:
@@ -372,22 +455,22 @@ sudo tailscale up</pre></div>
   </ol>
   <div class="callout"><b>Da ricordare</b>Per usarlo, il PC nuovo deve essere acceso e non in sospensione. Mentre giochi, gioco e modello si contendono la memoria video.</div>
 
-  <div class="check" data-g="3">
+  <div class="check" data-g="4">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="c3-1"><span><code class="i">ollama ps</code> mostra la GPU</span></label>
-    <label><input type="checkbox" id="c3-2"><span>Da Open WebUI, anche dallo smartphone, risponde il modello del PC nuovo</span></label>
+    <label><input type="checkbox" id="k4-1"><span><code class="i">ollama ps</code> mostra la GPU</span></label>
+    <label><input type="checkbox" id="k4-2"><span>Da Open WebUI, anche dallo smartphone, risponde il modello del PC nuovo</span></label>
   </div>
 </section>
 
-<!-- GUIDA 4 -->
-<section class="view" id="v-guida-4" data-title="Video Linked Landscapes" data-grp="Guide passo passo" data-guide="4">
-  <h2>Guida 4: il primo esperimento, i video di Linked Landscapes</h2>
+<!-- GUIDA 5 -->
+<section class="view" id="v-guida-5" data-title="Video Linked Landscapes" data-grp="Guide passo passo" data-guide="5">
+  <h2>Guida 5: il primo esperimento, i video di Linked Landscapes</h2>
   <p class="lead">Metti nella cartella il video lungo con tutte le take: il server tiene <b>solo l'ultima take</b>, taglia prima dell'attacco e dopo l'ultima nota, e ti prepara un reel verticale per TikTok con una didascalia scritta dall'AI sul PC nuovo.</p>
   <div class="callout info"><b>Come funziona</b>Il taglio lo fa <b>ffmpeg</b> analizzando l'audio: trova i blocchi in cui suoni, separati da pause. L'<b>AI locale</b> (Ollama sul PC nuovo) scrive la didascalia e gli hashtag. Il video originale non viene mai cancellato: va nella cartella <code class="i">originali</code>.</div>
   <div class="callout"><b>Limiti della prima versione</b>Riconosce il suono, non la musica: se tra una take e l'altra parlate senza fare una pausa di almeno 2 secondi prima dell'ultima take, il reel parte troppo presto. Controlla sempre il reel prima di pubblicare. Se il PC nuovo è spento, il reel viene fatto lo stesso e la didascalia viene saltata.</div>
 
   <h3>1 · Cartelle e strumenti sul server</h3>
-  <p>Funziona dopo le Guide 1 e 2 (Docker). La Guida 3 serve solo per la didascalia.</p>
+  <p>Funziona dopo la Guida 3 (Docker). La Guida 4 serve solo per la didascalia.</p>
   <div class="code"><pre>mkdir -p ~/linked/ingresso ~/linked/uscita ~/linked/originali &amp;&amp; cd ~/linked
 nano Dockerfile</pre></div>
   <p>Incolla, salva con <kbd>Ctrl</kbd>+<kbd>O</kbd> ed esci con <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
@@ -473,31 +556,34 @@ if __name__ == "__main__":
   <p>Dal PC Windows copia un video lungo con più take. Chiamalo come la canzone: il nome del file diventa il titolo nella didascalia.</p>
   <div class="code"><pre>scp "Nome Canzone.mp4" niky@<span class="v" data-ip="srv"></span>:linked/ingresso/</pre></div>
   <p>Aspetta un minuto (lo script ignora i file copiati da meno di 60 secondi), poi sul server:</p>
+  <div class="callout info"><b>Perché <code class="i">:Z</code>?</b>Fedora ha una protezione (SELinux) che impedisce ai container di leggere le cartelle. Il <code class="i">:Z</code> alla fine del percorso dice a Docker di sistemare i permessi di quella cartella. Usalo solo su cartelle dedicate come <code class="i">~/linked</code>, mai sulla tua home.</div>
   <div class="code"><pre>cd ~/linked
-sudo docker run --rm -v "$PWD":/work -w /work linked python3 reel.py</pre></div>
+docker run --rm -v "$PWD":/work:Z -w /work linked python3 reel.py</pre></div>
   <p>In <code class="i">uscita</code> trovi <code class="i">..._reel.mp4</code> e <code class="i">..._reel.txt</code> con la didascalia. Guarda il reel: parte e finisce dove avresti tagliato tu?</p>
 
   <h3>4 · Rendilo automatico</h3>
-  <p>Ora il server controlla la cartella ogni 5 minuti. Apri il crontab di root (<code class="i">sudo</code> serve per Docker):</p>
-  <div class="code"><pre>sudo crontab -e</pre></div>
-  <p>Aggiungi in fondo questa riga, salva ed esci:</p>
-  <div class="code"><pre>*/5 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/reel.lock docker run --rm -v /home/niky/linked:/work -w /work linked python3 reel.py &gt;&gt; reel.log 2&gt;&amp;1</pre></div>
-  <p>Da ora basta mettere il video in <code class="i">ingresso</code>, anche da fuori casa con Tailscale (usa l'IP Tailscale del server al posto di quello di casa nel comando <code class="i">scp</code>). Se qualcosa non va, guarda <code class="i">~/linked/reel.log</code>.</p>
+  <p>Fedora Workstation non ha di serie lo strumento <code class="i">cron</code>: installalo e accendilo.</p>
+  <div class="code"><pre>sudo dnf install -y cronie
+sudo systemctl enable --now crond
+crontab -e</pre></div>
+  <p>Nel file che si apre aggiungi questa riga, salva ed esci. Il server controllerà la cartella ogni 5 minuti:</p>
+  <div class="code"><pre>*/5 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/reel.lock docker run --rm -v /home/niky/linked:/work:Z -w /work linked python3 reel.py &gt;&gt; reel.log 2&gt;&amp;1</pre></div>
+  <p>Da ora basta mettere il video in <code class="i">ingresso</code>, anche da fuori casa con Tailscale (usa <code class="i">aifactory</code> al posto dell'IP nel comando <code class="i">scp</code>). Se qualcosa non va, guarda <code class="i">~/linked/reel.log</code> o chiedi a Claude Code di leggerlo.</p>
   <div class="callout info"><b>Perché non n8n, per ora?</b>n8n gira in un container e non può lanciare comandi Docker del server senza permessi extra. Per il taglio cron è più semplice e robusto. n8n lo useremo dopo, per esempio per avvisarti quando un reel è pronto.</div>
 
-  <div class="check" data-g="4">
+  <div class="check" data-g="5">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="c4lt-1"><span>L'immagine <code class="i">linked</code> è stata creata con <code class="i">docker build</code></span></label>
-    <label><input type="checkbox" id="c4lt-2"><span>Il reel di prova inizia prima dell'attacco e finisce dopo l'ultima nota</span></label>
-    <label><input type="checkbox" id="c4lt-3"><span>Con l'ultima take giusta: non ha preso una take precedente</span></label>
-    <label><input type="checkbox" id="c4lt-4"><span>La didascalia è arrivata dal PC nuovo</span></label>
-    <label><input type="checkbox" id="c4lt-5"><span>Un video messo in <code class="i">ingresso</code> da smartphone o fuori casa diventa reel da solo</span></label>
+    <label><input type="checkbox" id="k5-1"><span>L'immagine <code class="i">linked</code> è stata creata con <code class="i">docker build</code></span></label>
+    <label><input type="checkbox" id="k5-2"><span>Il reel di prova inizia prima dell'attacco e finisce dopo l'ultima nota</span></label>
+    <label><input type="checkbox" id="k5-3"><span>Con l'ultima take giusta: non ha preso una take precedente</span></label>
+    <label><input type="checkbox" id="k5-4"><span>La didascalia è arrivata dal PC nuovo</span></label>
+    <label><input type="checkbox" id="k5-5"><span>Un video messo in <code class="i">ingresso</code> da smartphone o fuori casa diventa reel da solo</span></label>
   </div>
 </section>
 
-<!-- GUIDA 5 -->
-<section class="view" id="v-guida-5" data-title="Podcast (2° esperimento)" data-grp="Guide passo passo" data-guide="5">
-  <h2>Guida 5: il secondo esperimento, il workflow del podcast</h2>
+<!-- GUIDA 6 -->
+<section class="view" id="v-guida-6" data-title="Podcast (2° esperimento)" data-grp="Guide passo passo" data-guide="6">
+  <h2>Guida 6: il secondo esperimento, il workflow del podcast</h2>
   <p class="lead">Prima fallo funzionare a mano con uno script, poi lo automatizzi con n8n. <b>Lo script non è ancora stato provato sul tuo hardware.</b></p>
 
   <h3>1 · Crea lo script sul server</h3>
@@ -526,7 +612,7 @@ open("bozza.md", "w").write(risposta["response"])</pre></div>
 
   <h3>3 · Lancia la trascrizione sul server</h3>
   <p>Dentro <code class="i">~/podcast</code>:</p>
-  <div class="code"><pre>sudo docker run --rm -v "$PWD":/work -w /work -v whisper_cache:/root/.cache python:3.12-slim sh -c "pip install faster-whisper &amp;&amp; python trascrivi.py"</pre></div>
+  <div class="code"><pre>sudo docker run --rm -v "$PWD":/work:Z -w /work -v whisper_cache:/root/.cache python:3.12-slim sh -c "pip install faster-whisper &amp;&amp; python trascrivi.py"</pre></div>
   <p>Ottieni <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code>. Per puntate lunghe il testo può superare il contesto del modello: in quel caso va diviso in parti.</p>
 
   <div class="callout info"><b>Poi, nell'ordine</b>
@@ -538,18 +624,18 @@ open("bozza.md", "w").write(risposta["response"])</pre></div>
     </ol>
   </div>
 
-  <div class="check" data-g="5">
+  <div class="check" data-g="6">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="c4-1"><span>Script creato e audio di prova copiato sul server</span></label>
-    <label><input type="checkbox" id="c4-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
-    <label><input type="checkbox" id="c4-3"><span>La bozza è sensata e non inventa nulla</span></label>
+    <label><input type="checkbox" id="k6-1"><span>Script creato e audio di prova copiato sul server</span></label>
+    <label><input type="checkbox" id="k6-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
+    <label><input type="checkbox" id="k6-3"><span>La bozza è sensata e non inventa nulla</span></label>
   </div>
 </section>
 
-<!-- GUIDA 6 -->
-<section class="view" id="v-guida-6" data-title="Momenti divertenti e router" data-grp="Guide passo passo" data-guide="6">
-  <h2>Guida 6: il PC nuovo come nodo e i momenti divertenti</h2>
-  <p class="lead">Si fa <b>dopo la Guida 4</b>. Il server trascrive quello che vi dite prima dell'ultima take, poi chiede a un modello di proporti i momenti da mettere in un video di blooper. Un "router" decide da solo se rispondere con il modello locale o con Claude.</p>
+<!-- GUIDA 7 -->
+<section class="view" id="v-guida-7" data-title="Momenti divertenti e router" data-grp="Guide passo passo" data-guide="7">
+  <h2>Guida 7: il PC nuovo come nodo e i momenti divertenti</h2>
+  <p class="lead">Si fa <b>dopo la Guida 5</b>. Il server trascrive quello che vi dite prima dell'ultima take, poi chiede a un modello di proporti i momenti da mettere in un video di blooper. Un "router" decide da solo se rispondere con il modello locale o con Claude.</p>
 
   <div class="callout"><b>Cosa è stato provato e cosa no</b>Ho provato il router (tutti i casi qui sotto), la coda di lavoro e il taglio dell'audio prima dell'ultima take, con un Whisper finto e un server Ollama finto. <b>Non ho provato</b> la vera trascrizione Whisper, il vero Ollama sul tuo PC e l'installazione di Claude Code sul server. Prima prova tutto con un video corto.</div>
   <div class="callout"><b>Cosa NON fa ancora</b>Non sente le risate nell'audio e non monta il video di blooper: ti prepara solo la <b>lista dei momenti candidati</b>, scritta a partire dalla trascrizione. Un modello legge solo testo, quindi non vede facce e gesti. Censura delle parole e montaggio vengono dopo.</div>
@@ -575,14 +661,14 @@ open("bozza.md", "w").write(risposta["response"])</pre></div>
   <p>Ogni scelta viene scritta in <code class="i">scelte.log</code>, così vedi chi ha risposto e perché, e quanto spesso entra in gioco Claude.</p>
 
   <h3>1 · Aggiorna l'immagine Docker</h3>
-  <p>Serve Whisper. Aggiungi una riga al Dockerfile della Guida 4:</p>
+  <p>Serve Whisper. Aggiungi una riga al Dockerfile della Guida 5:</p>
   <div class="code"><pre>cd ~/linked
 nano Dockerfile</pre></div>
   <div class="code"><span class="lbl">Dockerfile</span><pre>FROM python:3.12-slim
 RUN apt-get update &amp;&amp; apt-get install -y ffmpeg &amp;&amp; rm -rf /var/lib/apt/lists/*
 RUN pip install numpy faster-whisper</pre></div>
   <div class="code"><pre>sudo docker build -t linked .</pre></div>
-  <p>Controlla anche di avere la <b>versione aggiornata di <code class="i">reel.py</code></b> della Guida 4: ora si può riutilizzare da altri script.</p>
+  <p>Controlla anche di avere la <b>versione aggiornata di <code class="i">reel.py</code></b> della Guida 5: ora si può riutilizzare da altri script.</p>
 
   <h3>2 · Il vostro umorismo</h3>
   <p>Questo file è la "skill" per il modello: più è preciso, meglio funziona. Compilalo <b>con Rodolfo</b> e correggilo ogni volta che il sistema sbaglia.</p>
@@ -724,7 +810,7 @@ def senza(cartella, suffisso, controllo):
 
 # 1) trascrizione del parlato prima dell'ultima take (sul server, senza il PC nuovo)
 if senza("originali", "_parlato.txt", VIDEO):
-    subprocess.run(["docker", "run", "--rm", "-v", f"{BASE}:/work", "-w", "/work",
+    subprocess.run(["docker", "run", "--rm", "-v", f"{BASE}:/work:Z", "-w", "/work",
                     "-v", "whisper_cache:/root/.cache", "linked", "python3", "trascrivi.py"], check=True)
 
 # 2) lista dei momenti divertenti: il router decide chi risponde
@@ -753,18 +839,13 @@ for nome in sorted(os.listdir("uscita")):
     open(out, "w").write(f"&lt;!-- risposto da: {chi} --&gt;\n{testo}\n")
     print(f"{titolo}: candidati scritti da {chi}")</pre></div>
 
-  <h3>6 · Claude Code sul server</h3>
-  <p>Serve solo se vuoi che il router possa usare Claude. Altrimenti metti <code class="i">CLAUDE_OK = False</code> e salta questo passo. Consulta la <a href="https://code.claude.com/docs" target="_blank" rel="noopener">documentazione ufficiale</a> per l'installazione aggiornata. In sintesi:</p>
-  <div class="code"><pre>curl -fsSL https://claude.ai/install.sh | bash
-which claude
-claude</pre></div>
-  <p>L'ultimo comando apre il login: segui le istruzioni a schermo. Con l'abbonamento il comando <code class="i">claude -p</code> usa i limiti del piano. Per far usare Docker all'utente <code class="i">niky</code> senza <code class="i">sudo</code>:</p>
-  <div class="code"><pre>sudo usermod -aG docker niky
-exit</pre></div>
-  <p>Poi riconnettiti con <code class="i">ssh</code>. Chi è nel gruppo <code class="i">docker</code> ha di fatto i permessi di amministratore: va bene su un server di casa, ma tienilo presente.</p>
+  <h3>6 · Controlla Claude Code e Docker</h3>
+  <p>Claude Code lo hai già installato nella Guida 2 e Docker nella Guida 3. Controlla che rispondano senza <code class="i">sudo</code> (se no, chiudi e riapri <code class="i">ssh</code>). Se non vuoi che il router usi mai Claude, metti <code class="i">CLAUDE_OK = False</code>.</p>
+  <div class="code"><pre>which claude
+docker ps</pre></div>
 
   <h3>7 · Prova a mano</h3>
-  <p>Serve almeno un video già passato dalla Guida 4 (cioè presente in <code class="i">originali</code>).</p>
+  <p>Serve almeno un video già passato dalla Guida 5 (cioè presente in <code class="i">originali</code>).</p>
   <div class="code"><pre>cd ~/linked
 python3 lavora.py
 cat uscita/*_candidati.md
@@ -772,20 +853,20 @@ cat scelte.log</pre></div>
   <p>In <code class="i">uscita</code> compare <code class="i">..._candidati.md</code> con i momenti proposti e una riga che dice chi ha risposto. Spegni il PC nuovo e riprova: deve rimandare al prossimo giro, senza errori.</p>
 
   <h3>8 · Fallo partire da solo</h3>
-  <p>Questa volta il cron è dell'utente <code class="i">niky</code> (non di root), perché Claude è collegato al suo profilo:</p>
+  <p>Aggiungi una seconda riga al crontab di <code class="i">niky</code> (quello della Guida 5), così Claude resta collegato al tuo profilo:</p>
   <div class="code"><pre>crontab -e</pre></div>
-  <p>Aggiungi in fondo (se <code class="i">which claude</code> ti ha dato un altro percorso, correggi la riga <code class="i">PATH</code>):</p>
+  <p>In cima al file metti la riga <code class="i">PATH</code> (se <code class="i">which claude</code> ti ha dato un altro percorso, correggila) e in fondo la nuova riga:</p>
   <div class="code"><pre>PATH=/home/niky/.local/bin:/usr/local/bin:/usr/bin:/bin
 */10 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/lavora.lock python3 lavora.py &gt;&gt; lavora.log 2&gt;&amp;1</pre></div>
   <p>Il server ora controlla ogni 10 minuti: se il PC nuovo è acceso (Windows o Linux, basta che Ollama risponda) lavora, altrimenti aspetta.</p>
 
-  <div class="check" data-g="6">
+  <div class="check" data-g="7">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="c6-1"><span>L'immagine Docker è stata ricostruita con <code class="i">faster-whisper</code></span></label>
-    <label><input type="checkbox" id="c6-2"><span>Esiste <code class="i">_parlato.txt</code> con frasi e minutaggi sensati</span></label>
-    <label><input type="checkbox" id="c6-3"><span>Con il PC nuovo acceso, esiste <code class="i">_candidati.md</code> e <code class="i">scelte.log</code> dice <b>locale</b></span></label>
-    <label><input type="checkbox" id="c6-4"><span>Con il PC nuovo spento, il server rimanda e non dà errori</span></label>
-    <label><input type="checkbox" id="c6-5"><span>I momenti proposti fanno davvero ridere? Ho aggiornato <code class="i">gusto.md</code> con esempi giusti e sbagliati</span></label>
+    <label><input type="checkbox" id="k7-1"><span>L'immagine Docker è stata ricostruita con <code class="i">faster-whisper</code></span></label>
+    <label><input type="checkbox" id="k7-2"><span>Esiste <code class="i">_parlato.txt</code> con frasi e minutaggi sensati</span></label>
+    <label><input type="checkbox" id="k7-3"><span>Con il PC nuovo acceso, esiste <code class="i">_candidati.md</code> e <code class="i">scelte.log</code> dice <b>locale</b></span></label>
+    <label><input type="checkbox" id="k7-4"><span>Con il PC nuovo spento, il server rimanda e non dà errori</span></label>
+    <label><input type="checkbox" id="k7-5"><span>I momenti proposti fanno davvero ridere? Ho aggiornato <code class="i">gusto.md</code> con esempi giusti e sbagliati</span></label>
   </div>
 </section>
 
