@@ -154,7 +154,7 @@ ul.tight li{margin:4px 0}
     <div><b>n8n</b> — fa partire i passaggi nell'ordine giusto.</div>
     <div><b>MCP</b> — il modo standard per collegare un modello agli strumenti.</div>
   </div>
-  <div class="callout info"><b>Come usare questa guida</b>Segui le sezioni in ordine dal menu. Spunta le caselle man mano: il progresso resta salvato nel tuo browser. Nelle Guide, scrivi i tuoi indirizzi IP nei campi in alto e tutti i comandi si aggiornano da soli.</div>
+  <div class="callout info"><b>Come usare questa guida</b>Parti dalla <b>Guida 0</b> (cosa ti serve) e segui le sezioni in ordine dal menu. Spunta le caselle man mano: il progresso resta salvato nel tuo browser. Nelle Guide, scrivi i tuoi indirizzi IP nei campi in alto e tutti i comandi si aggiornano da soli.</div>
   <h3>I tuoi indirizzi IP</h3>
   <p>Inseriscili ora (o quando li scopri): compaiono evidenziati <span class="v" style="background:#16181d;padding:0 5px;border-radius:4px">in giallo</span> in tutti i comandi.</p>
   <div class="settings">
@@ -204,6 +204,44 @@ ul.tight li{margin:4px 0}
   </table></div>
   <div class="callout info"><b>Sul consiglio del tuo amico</b>Linux è comodo per i servizi sempre accesi, e quelli staranno sul server. Se la prova su Windows è troppo lenta o instabile, allora valuti il dual boot.</div>
   <div class="callout"><b>Garanzia</b>Prima di aprire il PC nuovo o toccare le partizioni, chiedi per iscritto al negozio cosa coprono i sigilli.</div>
+</section>
+
+<!-- GUIDA 0 -->
+<section class="view" id="v-guida-0" data-title="Cosa ti serve" data-grp="Guide passo passo" data-guide="0">
+  <h2>Guida 0: cosa ti serve prima di iniziare</h2>
+  <p class="lead">Metti insieme tutto questo <b>prima</b> di toccare il vecchio PC, così non resti a metà strada con il server spento e una chiavetta che manca.</p>
+  <div class="callout info"><b>Non serve tutto subito</b>Per le Guide 1-3 bastano hardware, programmi da scaricare e account. Il resto (video di prova, audio, gusto.md) lo prepari quando arrivi alla Guida 4 o 6.</div>
+  <div class="callout danger"><b>Il vecchio PC verrà cancellato</b>La Guida 1 formatta tutto il disco. Salva prima ciò che vuoi tenere, su un disco separato.</div>
+  <div class="check" data-g="0">
+    <h5>Hardware</h5>
+    <label><input type="checkbox" id="c0-1"><span><b>Vecchio PC</b> (Ryzen 5 3600, 8 GB, SSD 512 GB): diventerà il server. <b>Verrà cancellato.</b> <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-2"><span><b>PC nuovo</b> (Ryzen 5 7500X3D, RX 9060 XT, Windows 11): resta com'è <small style="color:var(--mute)">· Guida 3</small></span></label>
+    <label><input type="checkbox" id="c0-3"><span><b>Chiavetta USB da almeno 8 GB</b>, vuota o da cancellare: la formatta Rufus da sola <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-4"><span><b>Monitor e tastiera</b> da collegare al vecchio PC, solo durante l'installazione <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-5"><span><b>Cavo Ethernet</b> dal vecchio PC al router (il server non va in Wi-Fi) <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-6"><span><b>Un disco o una chiavetta separata</b> per il backup dei file importanti prima di cancellare il vecchio PC <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <h5>Da scaricare e installare (dal PC Windows)</h5>
+    <label><input type="checkbox" id="c0-7"><span><b>ISO di Ubuntu Server 26.04.1 LTS</b> da ubuntu.com/download/server (file grande: qualche GB) <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-8"><span><b>Rufus</b> per scrivere la ISO sulla chiavetta <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-9"><span><b>Ollama per Windows</b> da ollama.com, più circa 9 GB di spazio libero per il primo modello (<code class="i">qwen3:14b</code>) <small style="color:var(--mute)">· Guida 3</small></span></label>
+    <label><input type="checkbox" id="c0-10"><span><b>PowerShell</b> (già in Windows 11): ci scrivi i comandi <code class="i">ssh</code> e <code class="i">scp</code> <small style="color:var(--mute)">· Guide 1-4</small></span></label>
+    <h5>Account e accessi</h5>
+    <label><input type="checkbox" id="c0-11"><span><b>Accesso al router</b> (indirizzo e password di amministrazione) per fissare l'IP del server con la prenotazione DHCP <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <label><input type="checkbox" id="c0-12"><span><b>Account Tailscale</b> (gratuito) e la sua app su smartphone e PC, per usare tutto da fuori casa <small style="color:var(--mute)">· Guida 2</small></span></label>
+    <label><input type="checkbox" id="c0-13"><span><b>Password lunga</b> per l'utente <code class="i">niky</code> del server: scrivila in un posto sicuro <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <h5>Informazioni da annotare mentre procedi</h5>
+    <label><input type="checkbox" id="c0-14"><span><b>IP del server</b> e <b>IP del PC nuovo</b>: scrivili nella sezione "In breve" e la guida compila i comandi per te <small style="color:var(--mute)">· Guide 1-6</small></span></label>
+    <label><input type="checkbox" id="c0-15"><span><b>La lista di ciò che vuoi salvare</b> dal vecchio PC: foto, progetti, salvataggi di gioco, licenze <small style="color:var(--mute)">· Guida 1</small></span></label>
+    <h5>Per gli esperimenti</h5>
+    <label><input type="checkbox" id="c0-16"><span><b>Un video corto di Linked Landscapes</b> con almeno due take (anche 1-2 minuti), verticale <small style="color:var(--mute)">· Guida 4</small></span></label>
+    <label><input type="checkbox" id="c0-17"><span><b>Un audio breve di un podcast</b> (pochi minuti) per la prova <small style="color:var(--mute)">· Guida 5</small></span></label>
+    <label><input type="checkbox" id="c0-18"><span><b>Il file gusto.md</b> compilato insieme a Rodolfo: che umorismo avete, esempi giusti e sbagliati <small style="color:var(--mute)">· Guida 6</small></span></label>
+    <h5>Facoltativi</h5>
+    <label><input type="checkbox" id="c0-19"><span><b>Abbonamento Claude</b>, solo se vuoi che il server possa usare Claude. Si può rinunciare mettendo <code class="i">CLAUDE_OK = False</code> <small style="color:var(--mute)">· Guida 6</small></span></label>
+    <label><input type="checkbox" id="c0-20"><span><b>Presa wattmetro</b> per misurare il consumo reale del server <small style="color:var(--mute)">· Regole e costi</small></span></label>
+    <label><input type="checkbox" id="c0-21"><span><b>Più RAM per il server</b> (16 GB): solo se la memoria si riempie davvero <small style="color:var(--mute)">· dopo</small></span></label>
+  </div>
+  <p style="color:var(--mute);font-size:.9rem">Una spunta qui significa "ce l'ho". Le caselle contano nell'avanzamento in alto.</p>
 </section>
 
 <!-- GUIDA 1 -->
