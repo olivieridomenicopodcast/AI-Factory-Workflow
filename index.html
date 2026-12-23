@@ -406,25 +406,30 @@ def didascalia(titolo):
     except Exception as e:
         return f"(PC nuovo non raggiungibile, didascalia saltata: {e})"
 
-os.makedirs("uscita", exist_ok=True); os.makedirs("originali", exist_ok=True)
-for nome in sorted(os.listdir("ingresso")):
-    if not nome.lower().endswith((".mp4", ".mov", ".m4v", ".mkv")):
-        continue
-    src = os.path.join("ingresso", nome)
-    if time.time() - os.path.getmtime(src) &lt; 60:
-        continue  # copia ancora in corso: lo riprendo al prossimo giro
-    titolo = os.path.splitext(nome)[0]
-    blocchi = ultima_take(audio(src))
-    if not blocchi:
-        print(f"{nome}: nessuna take trovata, lo lascio in ingresso"); continue
-    a, b = blocchi[-1]
-    inizio, fine = max(0, a - PRIMA), b + DOPO
-    print(f"{nome}: {len(blocchi)} take, tengo l'ultima da {inizio:.1f}s a {fine:.1f}s")
-    out = os.path.join("uscita", titolo + "_reel.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(inizio), "-to", str(fine), "-i", src,
-                    "-c:v", "libx264", "-crf", "18", "-c:a", "aac", out], check=True)
-    open(os.path.join("uscita", titolo + "_reel.txt"), "w").write(didascalia(titolo))
-    shutil.move(src, os.path.join("originali", nome))</pre></div>
+def main():
+    os.makedirs("uscita", exist_ok=True); os.makedirs("originali", exist_ok=True)
+    for nome in sorted(os.listdir("ingresso")):
+        if not nome.lower().endswith((".mp4", ".mov", ".m4v", ".mkv")):
+            continue
+        src = os.path.join("ingresso", nome)
+        if time.time() - os.path.getmtime(src) &lt; 60:
+            continue  # copia ancora in corso: lo riprendo al prossimo giro
+        titolo = os.path.splitext(nome)[0]
+        blocchi = ultima_take(audio(src))
+        if not blocchi:
+            print(f"{nome}: nessuna take trovata, lo lascio in ingresso"); continue
+        a, b = blocchi[-1]
+        inizio, fine = max(0, a - PRIMA), b + DOPO
+        print(f"{nome}: {len(blocchi)} take, tengo l'ultima da {inizio:.1f}s a {fine:.1f}s")
+        out = os.path.join("uscita", titolo + "_reel.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(inizio), "-to", str(fine), "-i", src,
+                        "-c:v", "libx264", "-crf", "18", "-c:a", "aac", out], check=True)
+        open(os.path.join("uscita", titolo + "_reel.txt"), "w").write(didascalia(titolo))
+        shutil.move(src, os.path.join("originali", nome))
+
+
+if __name__ == "__main__":
+    main()</pre></div>
 
   <h3>3 · Prova a mano</h3>
   <p>Dal PC Windows copia un video lungo con più take. Chiamalo come la canzone: il nome del file diventa il titolo nella didascalia.</p>
@@ -500,6 +505,249 @@ open("bozza.md", "w").write(risposta["response"])</pre></div>
     <label><input type="checkbox" id="c4-1"><span>Script creato e audio di prova copiato sul server</span></label>
     <label><input type="checkbox" id="c4-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
     <label><input type="checkbox" id="c4-3"><span>La bozza è sensata e non inventa nulla</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 6 -->
+<section class="view" id="v-guida-6" data-title="Momenti divertenti e router" data-grp="Guide passo passo" data-guide="6">
+  <h2>Guida 6: il PC nuovo come nodo e i momenti divertenti</h2>
+  <p class="lead">Si fa <b>dopo la Guida 4</b>. Il server trascrive quello che vi dite prima dell'ultima take, poi chiede a un modello di proporti i momenti da mettere in un video di blooper. Un "router" decide da solo se rispondere con il modello locale o con Claude.</p>
+
+  <div class="callout"><b>Cosa è stato provato e cosa no</b>Ho provato il router (tutti i casi qui sotto), la coda di lavoro e il taglio dell'audio prima dell'ultima take, con un Whisper finto e un server Ollama finto. <b>Non ho provato</b> la vera trascrizione Whisper, il vero Ollama sul tuo PC e l'installazione di Claude Code sul server. Prima prova tutto con un video corto.</div>
+  <div class="callout"><b>Cosa NON fa ancora</b>Non sente le risate nell'audio e non monta il video di blooper: ti prepara solo la <b>lista dei momenti candidati</b>, scritta a partire dalla trascrizione. Un modello legge solo testo, quindi non vede facce e gesti. Censura delle parole e montaggio vengono dopo.</div>
+
+  <h3>Come il server decide: locale o Claude</h3>
+  <p>Per ogni richiesta il router si fa queste domande, <b>in quest'ordine</b>:</p>
+  <ol class="steps">
+    <li><b>Il compito è difficile</b> (per esempio rivedere codice) <b>e Claude è permesso?</b> Risponde Claude.</li>
+    <li><b>Il PC nuovo è spento?</b> Il server <b>aspetta</b> e riprova al prossimo giro. Solo se la richiesta è marcata <i>urgente</i> va a Claude.</li>
+    <li><b>Provo il locale</b>, fino a 2 volte, controllando che la risposta abbia il formato giusto.</li>
+    <li><b>Il locale non ha convinto?</b> Se il compito è "medio" e Claude è permesso, risponde Claude. Se è "facile" o Claude è vietato, riprova dopo.</li>
+  </ol>
+  <div class="callout danger"><b>Dati riservati: mai Claude</b>Una richiesta marcata <code class="i">riservato=True</code> (per esempio audio o testi di clienti) non va mai a Claude, qualunque cosa succeda. In alto in <code class="i">router.py</code>, <code class="i">CLAUDE_OK = False</code> chiude tutto: niente esce più di casa.</div>
+  <div class="tw"><table>
+    <tr><th>Compito</th><th>Chi risponde</th><th>Perché</th></tr>
+    <tr><td>Didascalia e hashtag</td><td>Locale</td><td>Facile, poco da perdere se è mediocre</td></tr>
+    <tr><td>Trascrizione dell'audio</td><td>Whisper, in locale</td><td>Non serve un modello di testo</td></tr>
+    <tr><td>Lista dei momenti divertenti</td><td>Locale, poi Claude se il locale fallisce</td><td>Compito medio: Claude vede solo il <b>testo</b>, mai audio o video</td></tr>
+    <tr><td>Rivedere o scrivere script e workflow</td><td>Claude (tu, in una sessione di Claude Code)</td><td>Difficile e non serve farlo in automatico</td></tr>
+    <tr><td>Audio e testi dei clienti</td><td>Solo locale</td><td>Riservato</td></tr>
+    <tr><td>PC nuovo spento</td><td>Nessuno: si aspetta</td><td>Salvo richiesta urgente</td></tr>
+  </table></div>
+  <p>Ogni scelta viene scritta in <code class="i">scelte.log</code>, così vedi chi ha risposto e perché, e quanto spesso entra in gioco Claude.</p>
+
+  <h3>1 · Aggiorna l'immagine Docker</h3>
+  <p>Serve Whisper. Aggiungi una riga al Dockerfile della Guida 4:</p>
+  <div class="code"><pre>cd ~/linked
+nano Dockerfile</pre></div>
+  <div class="code"><span class="lbl">Dockerfile</span><pre>FROM python:3.12-slim
+RUN apt-get update &amp;&amp; apt-get install -y ffmpeg &amp;&amp; rm -rf /var/lib/apt/lists/*
+RUN pip install numpy faster-whisper</pre></div>
+  <div class="code"><pre>sudo docker build -t linked .</pre></div>
+  <p>Controlla anche di avere la <b>versione aggiornata di <code class="i">reel.py</code></b> della Guida 4: ora si può riutilizzare da altri script.</p>
+
+  <h3>2 · Il vostro umorismo</h3>
+  <p>Questo file è la "skill" per il modello: più è preciso, meglio funziona. Compilalo <b>con Rodolfo</b> e correggilo ogni volta che il sistema sbaglia.</p>
+  <div class="code"><pre>nano gusto.md</pre></div>
+  <div class="code"><span class="lbl">gusto.md (esempio da riscrivere)</span><pre>## Che umorismo abbiamo
+Sketch cretini, freddure, prese in giro tra amici. Niente cattiveria vera.
+
+## Momenti che fanno ridere (esempi veri)
+- Sbagliamo l'attacco e uno dei due fa una voce buffa.
+- Una battuta che nasce dal nulla tra una take e l'altra.
+- Il commento ironico dopo un errore evidente.
+
+## Da scartare
+- Discorsi tecnici su microfoni e livelli.
+- Frasi a metà o ripetute senza niente di buffo.
+- Bestemmie (vanno comunque gestite a parte).</pre></div>
+
+  <h3>3 · Lo script di trascrizione</h3>
+  <p>Trascrive solo il parlato <b>prima dell'ultima take</b>, cioè il materiale dei blooper.</p>
+  <div class="code"><pre>nano trascrivi.py</pre></div>
+  <div class="code"><span class="lbl">trascrivi.py</span><pre>import os
+from faster_whisper import WhisperModel
+from reel import audio, ultima_take
+
+modello = None
+for nome in sorted(os.listdir("originali")):
+    titolo, ext = os.path.splitext(nome)
+    if ext.lower() not in (".mp4", ".mov", ".m4v", ".mkv"):
+        continue
+    out = os.path.join("uscita", titolo + "_parlato.txt")
+    if os.path.exists(out):
+        continue
+    x = audio(os.path.join("originali", nome))
+    blocchi = ultima_take(x)
+    if len(blocchi) &lt; 2:
+        open(out, "w").write("(una sola take: niente da proporre)"); continue
+    prima = x[: int(blocchi[-1][0] * 16000)]          # tutto ciò che viene prima dell'ultima take
+    if modello is None:
+        modello = WhisperModel("small", device="cpu", compute_type="int8")
+    segmenti, _ = modello.transcribe(prima, language="it", vad_filter=True)
+    righe = [f"[{int(s.start)//60:02d}:{int(s.start)%60:02d}] {s.text.strip()}" for s in segmenti]
+    open(out, "w").write("\n".join(righe) or "(nessun parlato trovato prima dell'ultima take)")
+    print(f"{titolo}: {len(righe)} frasi trascritte")</pre></div>
+
+  <h3>4 · Il router</h3>
+  <div class="code"><pre>nano router.py</pre></div>
+  <div class="code"><span class="lbl">router.py</span><pre>import json, os, subprocess, time, urllib.request
+
+OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434"   # IP del PC nuovo
+MODELLO = "qwen3:14b"
+CLAUDE_OK = True   # metti False per non mandare MAI nulla a Claude
+
+# Quanto è difficile ogni compito: facile e medio provano prima il locale.
+COMPITI = {
+    "didascalia": "facile",
+    "candidati": "medio",
+    "revisione_codice": "difficile",
+}
+
+def log(compito, chi, motivo):
+    with open("scelte.log", "a") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M')}  {compito:18} {chi:8} {motivo}\n")
+
+def pc_acceso():
+    try:
+        urllib.request.urlopen(OLLAMA + "/api/tags", timeout=3)
+        return True
+    except Exception:
+        return False
+
+def locale(prompt):
+    dati = {"model": MODELLO, "prompt": prompt, "stream": False, "think": False,
+            "options": {"num_ctx": 32768}}
+    r = urllib.request.Request(OLLAMA + "/api/generate", json.dumps(dati).encode(),
+                               {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=900))["response"].strip()
+
+def claude(prompt):
+    r = subprocess.run(["claude", "-p", prompt], capture_output=True, text=True, timeout=900)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip()[:200])
+    return r.stdout.strip()
+
+def chiedi(compito, prompt, riservato=False, urgente=False, valida=lambda t: len(t) &gt; 20):
+    """Ritorna (testo, chi) oppure None se conviene aspettare e riprovare dopo."""
+    livello = COMPITI.get(compito, "medio")
+    puo_claude = CLAUDE_OK and not riservato   # dati riservati: mai fuori casa
+
+    # 1) compito difficile: direttamente Claude, se è permesso
+    if livello == "difficile" and puo_claude:
+        try:
+            t = claude(prompt); log(compito, "claude", "compito difficile"); return t, "claude"
+        except Exception as e:
+            log(compito, "-", f"Claude non risponde: {e}"); return None
+
+    # 2) PC nuovo spento: aspetto (Claude solo se è urgente e permesso)
+    if not pc_acceso():
+        if urgente and puo_claude:
+            try:
+                t = claude(prompt); log(compito, "claude", "PC spento e urgente"); return t, "claude"
+            except Exception as e:
+                log(compito, "-", f"Claude non risponde: {e}"); return None
+        log(compito, "-", "PC nuovo spento: aspetto"); return None
+
+    # 3) provo il locale (fino a 2 volte)
+    for _ in range(2):
+        try:
+            t = locale(prompt)
+            if valida(t):
+                motivo = "difficile ma Claude vietato" if livello == "difficile" else "compito " + livello
+                log(compito, "locale", motivo); return t, "locale"
+        except Exception as e:
+            log(compito, "-", f"locale: {e}")
+
+    # 4) il locale non ha convinto: Claude solo per i compiti medi e se permesso
+    if livello == "medio" and puo_claude:
+        try:
+            t = claude(prompt); log(compito, "claude", "locale non convincente"); return t, "claude"
+        except Exception as e:
+            log(compito, "-", f"Claude non risponde: {e}"); return None
+    log(compito, "-", "risposta locale non valida: riprovo dopo")
+    return None</pre></div>
+  <p>In <code class="i">COMPITI</code> puoi aggiungere altri compiti con il loro livello: <code class="i">facile</code>, <code class="i">medio</code> o <code class="i">difficile</code>.</p>
+
+  <h3>5 · La coda di lavoro</h3>
+  <p>Questo script mette in fila trascrizione e lista candidati, e se qualcosa non si può fare adesso (PC spento) lo rimanda.</p>
+  <div class="code"><pre>nano lavora.py</pre></div>
+  <div class="code"><span class="lbl">lavora.py</span><pre>import os, subprocess, sys
+from router import chiedi
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+os.chdir(BASE)
+VIDEO = (".mp4", ".mov", ".m4v", ".mkv")
+
+def senza(cartella, suffisso, controllo):
+    """Titoli in `cartella` per cui manca il file uscita/&lt;titolo&gt;&lt;suffisso&gt;."""
+    titoli = [os.path.splitext(n)[0] for n in sorted(os.listdir(cartella)) if n.lower().endswith(controllo)]
+    return [t for t in titoli if not os.path.exists(os.path.join("uscita", t + suffisso))]
+
+# 1) trascrizione del parlato prima dell'ultima take (sul server, senza il PC nuovo)
+if senza("originali", "_parlato.txt", VIDEO):
+    subprocess.run(["docker", "run", "--rm", "-v", f"{BASE}:/work", "-w", "/work",
+                    "-v", "whisper_cache:/root/.cache", "linked", "python3", "trascrivi.py"], check=True)
+
+# 2) lista dei momenti divertenti: il router decide chi risponde
+gusto = open("gusto.md").read() if os.path.exists("gusto.md") else ""
+for nome in sorted(os.listdir("uscita")):
+    if not nome.endswith("_parlato.txt"):
+        continue
+    titolo = nome[: -len("_parlato.txt")]
+    out = os.path.join("uscita", titolo + "_candidati.md")
+    if os.path.exists(out):
+        continue
+    parlato = open(os.path.join("uscita", nome)).read()
+    if parlato.startswith("("):          # una sola take: niente da proporre
+        open(out, "w").write(parlato); continue
+    prompt = ("Sei l'assistente di due amici che registrano cover a chitarra. Qui sotto trovi il loro "
+              "senso dell'umorismo e la trascrizione di quello che si dicono PRIMA dell'ultima take. "
+              "Proponi al massimo 10 momenti che potrebbero stare in un video di blooper: per ognuno "
+              "scrivi una riga \"[mm:ss] frase — perché fa ridere\". Usa solo i minutaggi presenti, "
+              "non inventare nulla, ignora le righe senza senso.\n\n=== IL NOSTRO UMORISMO ===\n"
+              + gusto + "\n\n=== TRASCRIZIONE ===\n" + parlato)
+    # riservato=False perché sono solo parole dette da noi, non audio né video di clienti
+    esito = chiedi("candidati", prompt, valida=lambda t: "[" in t and len(t) &gt; 30)
+    if esito is None:
+        print(f"{titolo}: rimando al prossimo giro"); continue
+    testo, chi = esito
+    open(out, "w").write(f"&lt;!-- risposto da: {chi} --&gt;\n{testo}\n")
+    print(f"{titolo}: candidati scritti da {chi}")</pre></div>
+
+  <h3>6 · Claude Code sul server</h3>
+  <p>Serve solo se vuoi che il router possa usare Claude. Altrimenti metti <code class="i">CLAUDE_OK = False</code> e salta questo passo. Consulta la <a href="https://code.claude.com/docs" target="_blank" rel="noopener">documentazione ufficiale</a> per l'installazione aggiornata. In sintesi:</p>
+  <div class="code"><pre>curl -fsSL https://claude.ai/install.sh | bash
+which claude
+claude</pre></div>
+  <p>L'ultimo comando apre il login: segui le istruzioni a schermo. Con l'abbonamento il comando <code class="i">claude -p</code> usa i limiti del piano. Per far usare Docker all'utente <code class="i">niky</code> senza <code class="i">sudo</code>:</p>
+  <div class="code"><pre>sudo usermod -aG docker niky
+exit</pre></div>
+  <p>Poi riconnettiti con <code class="i">ssh</code>. Chi è nel gruppo <code class="i">docker</code> ha di fatto i permessi di amministratore: va bene su un server di casa, ma tienilo presente.</p>
+
+  <h3>7 · Prova a mano</h3>
+  <p>Serve almeno un video già passato dalla Guida 4 (cioè presente in <code class="i">originali</code>).</p>
+  <div class="code"><pre>cd ~/linked
+python3 lavora.py
+cat uscita/*_candidati.md
+cat scelte.log</pre></div>
+  <p>In <code class="i">uscita</code> compare <code class="i">..._candidati.md</code> con i momenti proposti e una riga che dice chi ha risposto. Spegni il PC nuovo e riprova: deve rimandare al prossimo giro, senza errori.</p>
+
+  <h3>8 · Fallo partire da solo</h3>
+  <p>Questa volta il cron è dell'utente <code class="i">niky</code> (non di root), perché Claude è collegato al suo profilo:</p>
+  <div class="code"><pre>crontab -e</pre></div>
+  <p>Aggiungi in fondo (se <code class="i">which claude</code> ti ha dato un altro percorso, correggi la riga <code class="i">PATH</code>):</p>
+  <div class="code"><pre>PATH=/home/niky/.local/bin:/usr/local/bin:/usr/bin:/bin
+*/10 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/lavora.lock python3 lavora.py &gt;&gt; lavora.log 2&gt;&amp;1</pre></div>
+  <p>Il server ora controlla ogni 10 minuti: se il PC nuovo è acceso (Windows o Linux, basta che Ollama risponda) lavora, altrimenti aspetta.</p>
+
+  <div class="check" data-g="6">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="c6-1"><span>L'immagine Docker è stata ricostruita con <code class="i">faster-whisper</code></span></label>
+    <label><input type="checkbox" id="c6-2"><span>Esiste <code class="i">_parlato.txt</code> con frasi e minutaggi sensati</span></label>
+    <label><input type="checkbox" id="c6-3"><span>Con il PC nuovo acceso, esiste <code class="i">_candidati.md</code> e <code class="i">scelte.log</code> dice <b>locale</b></span></label>
+    <label><input type="checkbox" id="c6-4"><span>Con il PC nuovo spento, il server rimanda e non dà errori</span></label>
+    <label><input type="checkbox" id="c6-5"><span>I momenti proposti fanno davvero ridere? Ho aggiornato <code class="i">gusto.md</code> con esempi giusti e sbagliati</span></label>
   </div>
 </section>
 
