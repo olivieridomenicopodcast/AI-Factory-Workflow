@@ -905,6 +905,93 @@ sudo firewall-cmd --reload</pre></div></div>
   </div>
 </section>
 
+<!-- GUIDA 8 -->
+<section class="view" id="v-guida-8" data-title="Syncthing: i file sul server" data-grp="Extra" data-guide="8">
+  <h2>Guida 8: far vedere i tuoi file al server con Syncthing</h2>
+  <p class="lead">Syncthing tiene due cartelle uguali su due computer, in automatico. Così Claude sul server può lavorare sui tuoi file senza che tu li copi a mano, e hai anche una copia di sicurezza su un altro computer. È gratuito e i dati passano solo tra i tuoi dispositivi, cifrati.</p>
+  <div class="callout"><b>Non provato</b>Comandi e nomi dei menu presi dalla documentazione ufficiale, ma non provati sul tuo server né su Windows. Se qualcosa non torna, chiedi a Claude Code sul server o incolla l'errore a me.</div>
+  <div class="callout danger"><b>Sincronizzare non è fare il backup</b>Se cancelli o rovini un file su un computer, la modifica arriva anche all'altro. Per questo usiamo <b>due cartelle</b> e le <b>versioni vecchie dei file</b> (passo 5): una è la cartella dove lavora Claude, l'altra è una copia che nessuno modifica.</div>
+
+  <h3>L'idea: due cartelle</h3>
+  <div class="tw"><table>
+    <tr><th>Cartella</th><th>PC Windows</th><th>Server</th><th>A cosa serve</th></tr>
+    <tr><td><b>Lavoro</b></td><td>Invia e riceve</td><td>Invia e riceve</td><td>Qui Claude può leggere e modificare</td></tr>
+    <tr><td><b>Backup</b></td><td>Solo invia</td><td>Solo riceve</td><td>Copia di sicurezza: nessuno la tocca</td></tr>
+  </table></div>
+  <p>Nella cartella <b>Lavoro</b> metti una <b>copia</b> dei file con cui vuoi far lavorare Claude, non l'unico esemplare.</p>
+
+  <h3>1 · Installa Syncthing sul server</h3>
+  <div class="code"><pre>sudo dnf install -y syncthing
+systemctl --user enable --now syncthing.service
+sudo loginctl enable-linger niky
+sudo firewall-cmd --add-service=syncthing --permanent
+sudo firewall-cmd --reload</pre></div>
+  <p>Cosa fanno: installano il programma, lo fanno partire e ripartire da solo, lo tengono attivo anche se non sei collegato, e lasciano passare il traffico di Syncthing nella rete di casa.</p>
+
+  <h3>2 · Apri la sua pagina di controllo dal PC</h3>
+  <p>Per sicurezza la pagina di Syncthing sul server non è visibile in rete. La raggiungi con un "tunnel" ssh. Da PowerShell, e <b>lascia la finestra aperta</b>:</p>
+  <div class="code"><pre>ssh -L 8384:127.0.0.1:8384 niky@<span class="v" data-ip="srv"></span></pre></div>
+  <p>Poi nel browser del PC apri <code class="i">http://localhost:8384</code>. La prima volta ti chiede di impostare un <b>nome utente e una password</b> per la pagina: fallo subito e scrivila in un posto sicuro. (Questa pagina è quella del <b>server</b>.)</p>
+
+  <h3>3 · Installa Syncthing su Windows</h3>
+  <ol class="steps">
+    <li>Scarica Syncthing per Windows da <a href="https://syncthing.net/downloads/" target="_blank" rel="noopener">syncthing.net/downloads</a>. Nella pagina trovi anche le versioni con icona nella barra e avvio automatico: scegli quella che preferisci.</li>
+    <li>Avvialo. Se Windows chiede di consentire l'accesso, consenti solo le <b>reti private</b> (casa), non le pubbliche.</li>
+    <li>La sua pagina si apre su <code class="i">http://127.0.0.1:8384</code> (questa è quella del <b>PC</b>). Imposta anche lì una password.</li>
+  </ol>
+
+  <h3>4 · Collega i due computer</h3>
+  <ol class="steps">
+    <li>Sul <b>PC</b>: <b>Actions &gt; Show ID</b> e copia l'identificativo lungo.</li>
+    <li>Sul <b>server</b> (la pagina del tunnel): <b>Add Remote Device</b>, incolla l'identificativo, dai il nome <i>PC nuovo</i> e salva.</li>
+    <li>Dopo qualche secondo, sul PC compare un avviso che il server chiede di collegarsi: accetta.</li>
+  </ol>
+
+  <h3>5 · Crea le due cartelle</h3>
+  <ol class="steps">
+    <li>Sul <b>PC</b>: <b>Add Folder</b>.
+      <ul class="tight">
+        <li><b>Lavoro</b>: scegli una cartella del PC (per esempio <code class="i">C:\Lavoro</code>), tipo <b>Send &amp; Receive</b>, e nella sezione <i>Sharing</i> spunta il server. In <i>File Versioning</i> scegli <b>Staggered File Versioning</b>: tiene le versioni vecchie dei file, quindi puoi recuperare ciò che Claude cambia o cancella.</li>
+        <li><b>Backup</b>: scegli un'altra cartella, tipo <b>Send Only</b>, sempre condivisa con il server.</li>
+      </ul></li>
+    <li>Sul <b>server</b> arriva la richiesta di accettare ciascuna cartella: accetta.
+      <ul class="tight">
+        <li><b>Lavoro</b>: percorso <code class="i">/home/niky/file/Lavoro</code>, tipo <b>Send &amp; Receive</b>, con <b>Staggered File Versioning</b> anche qui.</li>
+        <li><b>Backup</b>: percorso <code class="i">/home/niky/file/Backup</code>, tipo <b>Receive Only</b>.</li>
+      </ul></li>
+  </ol>
+
+  <h3>6 · Dillo a Claude</h3>
+  <p>Aggiungi queste righe al file <code class="i">CLAUDE.md</code> della Guida 2, così sa dove lavorare e dove no:</p>
+  <div class="code"><pre>nano ~/lavoro/CLAUDE.md</pre></div>
+  <div class="code"><span class="lbl">da aggiungere a CLAUDE.md</span><pre>## File di Niky
+- Cartella di lavoro: ~/file/Lavoro (sincronizzata con il PC Windows).
+  Puoi leggere e modificare qui, ma prima di cancellare o spostare molti
+  file mostrami l'elenco e aspetta il mio ok.
+- ~/file/Backup è la copia di sicurezza: NON toccarla mai.</pre></div>
+
+  <h3>7 · Prova</h3>
+  <ol class="steps">
+    <li>Sul PC crea un file di testo in <code class="i">Lavoro</code>.</li>
+    <li>Sul server controlla che sia arrivato:
+      <div class="code"><pre>ls ~/file/Lavoro</pre></div></li>
+    <li>Chiedi a Claude Code di creare un file in quella cartella: deve comparire sul PC.</li>
+    <li>Metti un file in <code class="i">Backup</code> sul PC: deve comparire sul server in <code class="i">~/file/Backup</code>.</li>
+  </ol>
+  <div class="callout info"><b>Se due copie cambiano insieme</b>Syncthing non sceglie al posto tuo: tiene entrambe e rinomina una con <code class="i">sync-conflict</code>. Decidi tu quale tenere.</div>
+  <div class="callout"><b>Più avanti</b>Si può usare Syncthing anche per far arrivare i video direttamente nella cartella <code class="i">ingresso</code> della Guida 4. Va fatto con attenzione, perché il server sposta i file che elabora e la cancellazione potrebbe tornare indietro sul PC: lo vediamo quando serve.</div>
+
+  <div class="check" data-g="8">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="k8-1"><span>Syncthing parte da solo sul server e riesco ad aprire la sua pagina con il tunnel <code class="i">ssh</code></span></label>
+    <label><input type="checkbox" id="k8-2"><span>Il PC e il server risultano collegati</span></label>
+    <label><input type="checkbox" id="k8-3"><span>Un file creato sul PC in <b>Lavoro</b> arriva sul server, e uno creato sul server arriva sul PC</span></label>
+    <label><input type="checkbox" id="k8-4"><span>La cartella <b>Backup</b> arriva sul server in sola ricezione</span></label>
+    <label><input type="checkbox" id="k8-5"><span>Le versioni vecchie dei file sono attive (Staggered File Versioning)</span></label>
+    <label><input type="checkbox" id="k8-6"><span>Ho aggiunto le regole a <code class="i">CLAUDE.md</code></span></label>
+  </div>
+</section>
+
 <!-- REGOLE -->
 <section class="view" id="v-regole" data-title="Regole, privacy e costi" data-grp="Da sapere">
   <h2>Regole, privacy e costi</h2>
