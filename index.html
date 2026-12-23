@@ -139,10 +139,10 @@ ul.tight li{margin:4px 0}
 <!-- PANORAMICA -->
 <section class="view" id="v-panoramica" data-title="In breve" data-grp="Il quadro">
   <h2>In breve</h2>
-  <p class="lead">Parti dal vecchio PC come server Linux e lascia il PC nuovo su Windows. Per il primo risultato (i reel di Linked Landscapes) non servono dual boot, RAM nuova o 15 agenti.</p>
+  <p class="lead">Parti dal vecchio PC come server Linux e lascia il PC nuovo su Windows. Per il primo risultato (i reel di Linked Landscapes) non servono dual boot, RAM nuova o 15 agenti, e <b>nemmeno il PC nuovo</b>: lavori con il server e Claude. L'AI locale viene dopo.</p>
   <div class="grid3">
     <div class="card"><span class="tag">Server</span><h4>Vecchio PC</h4>Sempre acceso: riceve i file, lancia le automazioni e ospita l'interfaccia web.</div>
-    <div class="card"><span class="tag">Nodo AI</span><h4>PC nuovo</h4>Fa girare i modelli sulla RX 9060 XT, anche da Windows.</div>
+    <div class="card"><span class="tag">Nodo AI · fase 2</span><h4>PC nuovo</h4>Più avanti fa girare i modelli sulla RX 9060 XT, anche da Windows.</div>
     <div class="card"><span class="tag">Claude Code</span><h4>Vive sul server</h4>Lo raggiungi da tutti i dispositivi: ti aiuta a installare, provare e correggere. I modelli di Claude restano nel cloud.</div>
     <div class="card"><span class="tag">Primo esperimento</span><h4>Linked Landscapes</h4>Metti nella cartella il video con tutte le take: ottieni il reel con l'ultima take e la didascalia.</div>
     <div class="card"><span class="tag">Secondo esperimento</span><h4>Una puntata</h4>Metti dentro l'audio e ottieni trascrizione, capitoli e descrizione.</div>
@@ -174,7 +174,7 @@ ul.tight li{margin:4px 0}
     <div class="box main"><b>Server: vecchio PC, Fedora</b>Claude Code, n8n, Open WebUI<br>cartelle, taglio video, trascrizione<br><span>sempre acceso</span></div>
     <div class="arrow"></div>
     <div class="split">
-      <div class="box"><b>Nodo AI: PC nuovo, Windows</b>Ollama sulla RX 9060 XT<br><span>solo quando è acceso</span></div>
+      <div class="box"><b>Nodo AI: PC nuovo, Windows</b>Ollama sulla RX 9060 XT<br><span>fase 2, solo quando è acceso</span></div>
       <div class="box"><b>Claude, nel cloud</b>codice, revisione, casi difficili<br><span>i dati inviati escono di casa</span></div>
     </div>
   </div>
@@ -210,12 +210,12 @@ ul.tight li{margin:4px 0}
 <section class="view" id="v-guida-0" data-title="Cosa ti serve" data-grp="Guide passo passo" data-guide="0">
   <h2>Guida 0: cosa ti serve prima di iniziare</h2>
   <p class="lead">Metti insieme tutto questo <b>prima</b> di toccare il vecchio PC, così non resti a metà strada con il server spento e una chiavetta che manca.</p>
-  <div class="callout info"><b>Non serve tutto subito</b>Per le Guide 1 e 2 bastano hardware, Fedora Media Writer, l'abbonamento Claude, Tailscale e il router. Il resto (video di prova, audio, gusto.md) lo prepari quando ci arrivi.</div>
+  <div class="callout info"><b>Non serve tutto subito</b>Per iniziare ti servono solo il vecchio PC e Claude: il PC nuovo e l'AI locale vengono dopo (Guida 7). Per le Guide 1 e 2 bastano hardware, Fedora Media Writer, l'abbonamento Claude, Tailscale e il router. Il resto (video di prova, audio, gusto.md) lo prepari quando ci arrivi.</div>
   <div class="callout danger"><b>Il vecchio PC verrà cancellato</b>La Guida 1 formatta tutto il disco. Salva prima ciò che vuoi tenere, su un disco separato.</div>
   <div class="check" data-g="0">
     <h5>Hardware</h5>
     <label><input type="checkbox" id="k0-1"><span><b>Vecchio PC</b> (Ryzen 5 3600, 8 GB, SSD 512 GB): diventa il server. <b>Verrà cancellato.</b> <small style="color:var(--mute)">· Guida 1</small></span></label>
-    <label><input type="checkbox" id="k0-2"><span><b>PC nuovo</b> (Ryzen 5 7500X3D, RX 9060 XT, Windows 11): resta com'è <small style="color:var(--mute)">· Guida 4</small></span></label>
+    <label><input type="checkbox" id="k0-2"><span><b>PC nuovo</b> (Ryzen 5 7500X3D, RX 9060 XT, Windows 11): resta com'è, <b>non serve per iniziare</b> <small style="color:var(--mute)">· Guida 7 (dopo)</small></span></label>
     <label><input type="checkbox" id="k0-3"><span><b>Chiavetta USB da almeno 8 GB</b>: verrà cancellata e riscritta dal programma di Fedora <small style="color:var(--mute)">· Guida 1</small></span></label>
     <label><input type="checkbox" id="k0-4"><span><b>Monitor, tastiera e mouse</b> per il vecchio PC: con Fedora desktop li usi anche per il primo accesso a Claude <small style="color:var(--mute)">· Guide 1-2</small></span></label>
     <label><input type="checkbox" id="k0-5"><span><b>Cavo Ethernet</b> dal vecchio PC al router (il server non va in Wi-Fi) <small style="color:var(--mute)">· Guida 1</small></span></label>
@@ -223,7 +223,7 @@ ul.tight li{margin:4px 0}
     <h5>Da scaricare e installare</h5>
     <label><input type="checkbox" id="k0-7"><span><b>Fedora Media Writer</b> (dal PC Windows) da fedoraproject.org/workstation: scarica Fedora Workstation e la scrive sulla chiavetta <small style="color:var(--mute)">· Guida 1</small></span></label>
     <label><input type="checkbox" id="k0-8"><span><b>PowerShell</b> (già in Windows 11): ci scrivi i comandi <code class="i">ssh</code> e <code class="i">scp</code> <small style="color:var(--mute)">· Guide 1-7</small></span></label>
-    <label><input type="checkbox" id="k0-9"><span><b>Ollama per Windows</b> da ollama.com, più circa 9 GB di spazio libero per il primo modello (<code class="i">qwen3:14b</code>) <small style="color:var(--mute)">· Guida 4</small></span></label>
+    <label><input type="checkbox" id="k0-9"><span><b>Ollama per Windows</b> da ollama.com, più circa 9 GB di spazio libero per il primo modello (<code class="i">qwen3:14b</code>) <small style="color:var(--mute)">· Guida 7 (dopo)</small></span></label>
     <label><input type="checkbox" id="k0-10"><span><b>Un'app SSH sullo smartphone</b> (per esempio Termius), per parlare con Claude Code dal telefono <small style="color:var(--mute)">· Guida 2</small></span></label>
     <h5>Account e accessi</h5>
     <label><input type="checkbox" id="k0-11"><span><b>Abbonamento Claude</b>: Claude Code vive sul server e ti serve per accedere <small style="color:var(--mute)">· Guida 2</small></span></label>
@@ -234,9 +234,9 @@ ul.tight li{margin:4px 0}
     <label><input type="checkbox" id="k0-15"><span><b>IP del server</b> e <b>IP del PC nuovo</b>: scrivili nella sezione "In breve" e la guida compila i comandi per te <small style="color:var(--mute)">· Guide 1-7</small></span></label>
     <label><input type="checkbox" id="k0-16"><span><b>La lista di ciò che vuoi salvare</b> dal vecchio PC: foto, progetti, salvataggi di gioco, licenze <small style="color:var(--mute)">· Guida 1</small></span></label>
     <h5>Per gli esperimenti</h5>
-    <label><input type="checkbox" id="k0-17"><span><b>Un video corto di Linked Landscapes</b> con almeno due take (anche 1-2 minuti), verticale <small style="color:var(--mute)">· Guida 5</small></span></label>
+    <label><input type="checkbox" id="k0-17"><span><b>Un video corto di Linked Landscapes</b> con almeno due take (anche 1-2 minuti), verticale <small style="color:var(--mute)">· Guida 4</small></span></label>
     <label><input type="checkbox" id="k0-18"><span><b>Un audio breve di un podcast</b> (pochi minuti) per la prova <small style="color:var(--mute)">· Guida 6</small></span></label>
-    <label><input type="checkbox" id="k0-19"><span><b>Il file gusto.md</b> compilato insieme a Rodolfo: che umorismo avete, esempi giusti e sbagliati <small style="color:var(--mute)">· Guida 7</small></span></label>
+    <label><input type="checkbox" id="k0-19"><span><b>Il file gusto.md</b> compilato insieme a Rodolfo: che umorismo avete, esempi giusti e sbagliati <small style="color:var(--mute)">· Guida 5</small></span></label>
     <h5>Facoltativi</h5>
     <label><input type="checkbox" id="k0-20"><span><b>Presa wattmetro</b> per misurare il consumo reale del server <small style="color:var(--mute)">· Regole e costi</small></span></label>
     <label><input type="checkbox" id="k0-21"><span><b>Più RAM per il server</b> (16 GB): solo se la memoria si riempie davvero <small style="color:var(--mute)">· dopo</small></span></label>
@@ -360,7 +360,8 @@ Il PC nuovo (Windows 11, Ryzen 5 7500X3D, RX 9060 XT 16 GB, 32 GB di RAM)
 esegue Ollama e risponde solo quando è acceso.
 
 ## Cosa c'è
-- Docker, n8n (porta 5678), Open WebUI (porta 3000), Tailscale.
+- Docker, Tailscale e (facoltativo) n8n sulla porta 5678.
+- Open WebUI e Ollama arrivano più avanti, con il PC nuovo.
 - ~/linked: automazione dei video di Linked Landscapes.
 - ~/podcast: workflow del podcast.
 
@@ -377,8 +378,8 @@ esegue Ollama e risponde solo quando è acceso.
   <p>Incollalo dentro Claude Code (sul server, in tmux):</p>
   <div class="code"><span class="lbl">primo messaggio</span><pre>Ciao! Sono Niky. Stiamo costruendo la mia "AI Factory" su questo server.
 Leggi CLAUDE.md. Poi: 1) controlla lo stato del sistema (RAM, disco, rete,
-nome del server, Tailscale); 2) dimmi cosa manca per installare Docker, n8n e
-Open WebUI su questo Fedora; 3) proponimi il primo passo e aspetta il mio ok
+nome del server, Tailscale); 2) dimmi cosa manca per installare Docker su questo
+Fedora; 3) proponimi il primo passo e aspetta il mio ok
 prima di lanciare comandi che modificano il sistema.</pre></div>
 
   <h3>7 · Collegati da tutti gli altri dispositivi</h3>
@@ -400,7 +401,7 @@ prima di lanciare comandi che modificano il sistema.</pre></div>
 
 <!-- GUIDA 3 -->
 <section class="view" id="v-guida-3" data-title="Servizi sul server" data-grp="Guide passo passo" data-guide="3">
-  <h2>Guida 3: i servizi sul server</h2>
+  <h2>Guida 3: Docker e i servizi sul server</h2>
   <p class="lead">Tutti i comandi vanno dati nella finestra <code class="i">ssh</code> (o nel tmux di Claude Code), un blocco alla volta. Puoi anche chiedere a Claude Code di farli con te.</p>
 
   <h3>1 · Docker</h3>
@@ -413,79 +414,50 @@ sudo docker run hello-world
 sudo usermod -aG docker niky</pre></div>
   <p>L'ultimo comando permette all'utente <code class="i">niky</code> di usare Docker senza <code class="i">sudo</code> dopo il prossimo accesso: esci con <code class="i">exit</code> e rientra con <code class="i">ssh</code>. Chi è nel gruppo <code class="i">docker</code> ha di fatto i permessi di amministratore: va bene su un server di casa, ma tienilo presente.</p>
 
-  <h3>2 · n8n</h3>
+  <h3>2 · n8n (facoltativo)</h3>
+  <div class="callout info"><b>Non serve per i reel</b>I primi esperimenti usano solo Docker e il cron. n8n lo installi ora solo se vuoi cominciare a guardarlo: lo useremo più avanti, per esempio per avvisarti quando un reel è pronto.</div>
   <p>Basato sulle variabili della <a href="https://docs.n8n.io/hosting/configuration/environment-variables/" target="_blank" rel="noopener">documentazione n8n</a>.</p>
   <div class="code"><pre>sudo docker volume create n8n_data
 sudo docker run -d --name n8n --restart unless-stopped -p 5678:5678 -e GENERIC_TIMEZONE=Europe/Rome -e TZ=Europe/Rome -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n</pre></div>
   <p>Apri <code class="i">http://<span data-ip="srv"></span>:5678</code> e crea tu l'account.</p>
   <div class="callout"><b>Avviso sul "secure cookie"?</b>È perché usi http. In rete di casa puoi ricreare il container aggiungendo <code class="i">-e N8N_SECURE_COOKIE=false</code>.</div>
 
-  <h3>3 · Open WebUI</h3>
-  <p>Basato sul <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a>. L'indirizzo di Ollama lo aggiungi dopo, nella Guida 4.</p>
-  <div class="code"><pre>KEY=$(openssl rand -hex 32)
-sudo docker run -d --name open-webui --restart always -p 3000:8080 -e WEBUI_SECRET_KEY=$KEY -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main</pre></div>
-  <p>Apri <code class="i">http://<span data-ip="srv"></span>:3000</code> e crea subito l'account amministratore.</p>
-
-  <div class="callout"><b>Se dal PC non si apre la pagina</b>Il firewall di Fedora può bloccare le porte. Apri solo queste due, e <b>mai sul router</b>:
-    <div class="code"><pre>sudo firewall-cmd --add-port=5678/tcp --add-port=3000/tcp --permanent
+  <div class="callout"><b>Se dal PC non si apre n8n</b>Il firewall di Fedora può bloccare la porta. Aprila, e <b>mai sul router</b>:
+    <div class="code"><pre>sudo firewall-cmd --add-port=5678/tcp --permanent
 sudo firewall-cmd --reload</pre></div></div>
 
   <div class="check" data-g="3">
     <h5>Verifica</h5>
     <label><input type="checkbox" id="k3-1"><span><code class="i">hello-world</code> risponde</span></label>
     <label><input type="checkbox" id="k3-2"><span><code class="i">docker ps</code> funziona senza <code class="i">sudo</code> dopo aver rifatto l'accesso</span></label>
-    <label><input type="checkbox" id="k3-3"><span>n8n e Open WebUI si aprono dal PC</span></label>
-    <label><input type="checkbox" id="k3-4"><span>Si aprono dallo smartphone con il Wi-Fi spento, via Tailscale</span></label>
+    <label><input type="checkbox" id="k3-3"><span>(Facoltativo) n8n si apre dal PC</span></label>
+    <label><input type="checkbox" id="k3-4"><span>(Facoltativo) n8n si apre dallo smartphone con il Wi-Fi spento, via Tailscale</span></label>
   </div>
 </section>
 
 <!-- GUIDA 4 -->
-<section class="view" id="v-guida-4" data-title="PC nuovo come nodo AI" data-grp="Guide passo passo" data-guide="4">
-  <h2>Guida 4: il PC nuovo come nodo AI, da Windows</h2>
-  <ol class="steps">
-    <li>Installa Ollama per Windows da <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>.</li>
-    <li>In PowerShell scarica un primo modello e provalo:
-      <div class="code"><pre>ollama run qwen3:14b --verbose</pre></div></li>
-    <li>Scrivi una richiesta. Poi, in un'altra finestra, <code class="i">ollama ps</code> deve indicare l'uso della GPU. Modelli più recenti si trovano nella <a href="https://ollama.com/library" target="_blank" rel="noopener">libreria</a>.</li>
-    <li>Per farlo raggiungere dal server: chiudi Ollama dall'area di notifica, aggiungi la variabile utente <code class="i">OLLAMA_HOST</code> = <code class="i">0.0.0.0:11434</code> e riaprilo (<a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a>).</li>
-    <li>In PowerShell <b>come amministratore</b>, permetti l'accesso solo al server:
-      <div class="code"><pre>New-NetFirewallRule -DisplayName "Ollama dal server" -Direction Inbound -Protocol TCP -LocalPort 11434 -RemoteAddress <span class="v" data-ip="srv"></span> -Action Allow</pre></div>
-      <p>Se Windows ti chiede di consentire Ollama sulla rete, <b>non autorizzare le reti pubbliche</b>. Una regola più ampia vanificherebbe il limite al solo server.</p></li>
-    <li>In Open WebUI, da amministratore: <b>Settings &gt; Connections</b>, indirizzo Ollama <code class="i">http://<span data-ip="pc"></span>:11434</code>.</li>
-  </ol>
-  <div class="callout"><b>Da ricordare</b>Per usarlo, il PC nuovo deve essere acceso e non in sospensione. Mentre giochi, gioco e modello si contendono la memoria video.</div>
-
-  <div class="check" data-g="4">
-    <h5>Verifica</h5>
-    <label><input type="checkbox" id="k4-1"><span><code class="i">ollama ps</code> mostra la GPU</span></label>
-    <label><input type="checkbox" id="k4-2"><span>Da Open WebUI, anche dallo smartphone, risponde il modello del PC nuovo</span></label>
-  </div>
-</section>
-
-<!-- GUIDA 5 -->
-<section class="view" id="v-guida-5" data-title="Video Linked Landscapes" data-grp="Guide passo passo" data-guide="5">
-  <h2>Guida 5: il primo esperimento, i video di Linked Landscapes</h2>
-  <p class="lead">Metti nella cartella il video lungo con tutte le take: il server tiene <b>solo l'ultima take</b>, taglia prima dell'attacco e dopo l'ultima nota, e ti prepara un reel verticale per TikTok con una didascalia scritta dall'AI sul PC nuovo.</p>
-  <div class="callout info"><b>Come funziona</b>Il taglio lo fa <b>ffmpeg</b> analizzando l'audio: trova i blocchi in cui suoni, separati da pause. L'<b>AI locale</b> (Ollama sul PC nuovo) scrive la didascalia e gli hashtag. Il video originale non viene mai cancellato: va nella cartella <code class="i">originali</code>.</div>
-  <div class="callout"><b>Limiti della prima versione</b>Riconosce il suono, non la musica: se tra una take e l'altra parlate senza fare una pausa di almeno 2 secondi prima dell'ultima take, il reel parte troppo presto. Controlla sempre il reel prima di pubblicare. Se il PC nuovo è spento, il reel viene fatto lo stesso e la didascalia viene saltata.</div>
+<section class="view" id="v-guida-4" data-title="Video Linked Landscapes" data-grp="Guide passo passo" data-guide="4">
+  <h2>Guida 4: il primo esperimento, i video di Linked Landscapes</h2>
+  <p class="lead">Metti nella cartella il video lungo con tutte le take: il server tiene <b>solo l'ultima take</b>, taglia prima dell'attacco e dopo l'ultima nota, e ti prepara un reel verticale per TikTok con una didascalia scritta da Claude.</p>
+  <div class="callout info"><b>Come funziona</b>Il taglio lo fa <b>ffmpeg</b> analizzando l'audio: trova i blocchi in cui suoni, separati da pause. La didascalia la scrive <b>Claude Code</b> (<code class="i">claude -p</code>, usa i limiti del tuo abbonamento) e di tutto il video gli arriva solo il <b>titolo del brano</b>. Il video originale non viene mai cancellato: va nella cartella <code class="i">originali</code>. Il PC nuovo non serve: l'AI locale la aggiungerai dopo, nella Guida 7.</div>
+  <div class="callout"><b>Limiti della prima versione</b>Riconosce il suono, non la musica: se tra una take e l'altra parlate senza fare una pausa di almeno 2 secondi prima dell'ultima take, il reel parte troppo presto. Controlla sempre il reel prima di pubblicare.</div>
 
   <h3>1 · Cartelle e strumenti sul server</h3>
-  <p>Funziona dopo la Guida 3 (Docker). La Guida 4 serve solo per la didascalia.</p>
+  <p>Funziona dopo la Guida 3 (Docker) e la Guida 2 (Claude Code).</p>
   <div class="code"><pre>mkdir -p ~/linked/ingresso ~/linked/uscita ~/linked/originali &amp;&amp; cd ~/linked
 nano Dockerfile</pre></div>
   <p>Incolla, salva con <kbd>Ctrl</kbd>+<kbd>O</kbd> ed esci con <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
   <div class="code"><span class="lbl">Dockerfile</span><pre>FROM python:3.12-slim
 RUN apt-get update &amp;&amp; apt-get install -y ffmpeg &amp;&amp; rm -rf /var/lib/apt/lists/*
 RUN pip install numpy</pre></div>
-  <div class="code"><pre>sudo docker build -t linked .</pre></div>
+  <div class="code"><pre>docker build -t linked .</pre></div>
 
-  <h3>2 · Lo script</h3>
+  <h3>2 · Lo script che taglia il video</h3>
   <div class="code"><pre>nano reel.py</pre></div>
-  <p>Incolla il codice (l'IP del PC nuovo è già quello che hai inserito). In alto trovi i valori da regolare: <code class="i">PAUSA</code>, <code class="i">PRIMA</code>, <code class="i">DOPO</code>.</p>
-  <div class="code"><span class="lbl">reel.py</span><pre>import json, os, re, shutil, subprocess, time, urllib.request
+  <p>In alto trovi i valori da regolare: <code class="i">PAUSA</code>, <code class="i">PRIMA</code>, <code class="i">DOPO</code>.</p>
+  <div class="code"><span class="lbl">reel.py</span><pre>import os, shutil, subprocess, time
 import numpy as np
 
-OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434/api/generate"  # IP del PC nuovo
 PAUSA = 2.0      # secondi di silenzio che separano due take
 MIN_TAKE = 5.0   # blocchi più corti vengono ignorati
 PRIMA = 0.5      # secondi tenuti prima dell'attacco
@@ -516,17 +488,6 @@ def ultima_take(x, sr=16000):
     blocchi = [(a * FRAME, (b + 1) * FRAME) for a, b in blocchi if (b - a) * FRAME &gt;= MIN_TAKE]
     return blocchi
 
-def didascalia(titolo):
-    prompt = ("Scrivi in italiano una didascalia breve per un reel TikTok di una cover a chitarra acustica "
-              f"del brano \"{titolo}\", più 5 hashtag. Non inventare fatti sul brano.")
-    dati = {"model": "qwen3:14b", "prompt": prompt, "stream": False, "think": False}
-    try:
-        r = urllib.request.Request(OLLAMA, json.dumps(dati).encode(), {"Content-Type": "application/json"})
-        testo = json.load(urllib.request.urlopen(r, timeout=300))["response"]
-        return re.sub(r"&lt;think&gt;.*?&lt;/think&gt;", "", testo, flags=re.S).strip()
-    except Exception as e:
-        return f"(PC nuovo non raggiungibile, didascalia saltata: {e})"
-
 def main():
     os.makedirs("uscita", exist_ok=True); os.makedirs("originali", exist_ok=True)
     for nome in sorted(os.listdir("ingresso")):
@@ -545,130 +506,195 @@ def main():
         out = os.path.join("uscita", titolo + "_reel.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(inizio), "-to", str(fine), "-i", src,
                         "-c:v", "libx264", "-crf", "18", "-c:a", "aac", out], check=True)
-        open(os.path.join("uscita", titolo + "_reel.txt"), "w").write(didascalia(titolo))
         shutil.move(src, os.path.join("originali", nome))
 
 
 if __name__ == "__main__":
     main()</pre></div>
 
-  <h3>3 · Prova a mano</h3>
+  <h3>3 · Il "router": chi risponde alle richieste di testo</h3>
+  <p>È un piccolo file che decide se una richiesta di testo va a Claude o al modello locale. <b>Per ora non toccarlo</b>: <code class="i">MODO = "claude"</code> vuol dire che risponde sempre Claude. Quando farai la Guida 7 basterà cambiare quella riga.</p>
+  <div class="code"><pre>nano router.py</pre></div>
+  <div class="code"><span class="lbl">router.py</span><pre>import json, os, subprocess, time, urllib.request
+
+OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434"   # IP del PC nuovo
+MODELLO = "qwen3:14b"
+CLAUDE_OK = True   # metti False per non mandare MAI nulla a Claude
+MODO = "claude"    # "claude" = risponde sempre Claude (oggi)
+                   # "locale" = solo il PC nuovo, mai Claude
+                   # "auto"   = decide il router (locale prima, Claude se serve)
+
+# Quanto è difficile ogni compito: facile e medio provano prima il locale.
+COMPITI = {
+    "didascalia": "facile",
+    "candidati": "medio",
+    "revisione_codice": "difficile",
+}
+
+def log(compito, chi, motivo):
+    with open("scelte.log", "a") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M')}  {compito:18} {chi:8} {motivo}\n")
+
+def pc_acceso():
+    try:
+        urllib.request.urlopen(OLLAMA + "/api/tags", timeout=3)
+        return True
+    except Exception:
+        return False
+
+def locale(prompt):
+    dati = {"model": MODELLO, "prompt": prompt, "stream": False, "think": False,
+            "options": {"num_ctx": 32768}}
+    r = urllib.request.Request(OLLAMA + "/api/generate", json.dumps(dati).encode(),
+                               {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=900))["response"].strip()
+
+def claude(prompt):
+    r = subprocess.run(["claude", "-p", prompt], capture_output=True, text=True, timeout=900)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip()[:200])
+    return r.stdout.strip()
+
+def chiedi(compito, prompt, riservato=False, urgente=False, valida=lambda t: len(t) &gt; 20):
+    """Ritorna (testo, chi) oppure None se conviene aspettare e riprovare dopo."""
+    livello = COMPITI.get(compito, "medio")
+    puo_claude = CLAUDE_OK and not riservato   # dati riservati: mai fuori casa
+
+    if MODO == "claude":
+        if not puo_claude:
+            log(compito, "-", "Claude non permesso (riservato o CLAUDE_OK=False)"); return None
+        try:
+            t = claude(prompt)
+            if valida(t):
+                log(compito, "claude", "MODO claude"); return t, "claude"
+            log(compito, "-", "risposta di Claude non valida: riprovo dopo")
+        except Exception as e:
+            log(compito, "-", f"Claude non risponde: {e}")
+        return None
+    if MODO == "locale":
+        puo_claude = False
+
+    # 1) compito difficile: direttamente Claude, se è permesso
+    if livello == "difficile" and puo_claude:
+        try:
+            t = claude(prompt); log(compito, "claude", "compito difficile"); return t, "claude"
+        except Exception as e:
+            log(compito, "-", f"Claude non risponde: {e}"); return None
+
+    # 2) PC nuovo spento: aspetto (Claude solo se è urgente e permesso)
+    if not pc_acceso():
+        if urgente and puo_claude:
+            try:
+                t = claude(prompt); log(compito, "claude", "PC spento e urgente"); return t, "claude"
+            except Exception as e:
+                log(compito, "-", f"Claude non risponde: {e}"); return None
+        log(compito, "-", "PC nuovo spento: aspetto"); return None
+
+    # 3) provo il locale (fino a 2 volte)
+    for _ in range(2):
+        try:
+            t = locale(prompt)
+            if valida(t):
+                motivo = "difficile ma Claude vietato" if livello == "difficile" else "compito " + livello
+                log(compito, "locale", motivo); return t, "locale"
+        except Exception as e:
+            log(compito, "-", f"locale: {e}")
+
+    # 4) il locale non ha convinto: Claude solo per i compiti medi e se permesso
+    if livello == "medio" and puo_claude:
+        try:
+            t = claude(prompt); log(compito, "claude", "locale non convincente"); return t, "claude"
+        except Exception as e:
+            log(compito, "-", f"Claude non risponde: {e}"); return None
+    log(compito, "-", "risposta locale non valida: riprovo dopo")
+    return None</pre></div>
+
+  <h3>4 · Lo script della didascalia</h3>
+  <div class="code"><pre>nano didascalie.py</pre></div>
+  <div class="code"><span class="lbl">didascalie.py</span><pre>import os
+from router import chiedi
+
+for nome in sorted(os.listdir("uscita")):
+    if not nome.endswith("_reel.mp4"):
+        continue
+    titolo = nome[: -len("_reel.mp4")]
+    out = os.path.join("uscita", titolo + "_reel.txt")
+    if os.path.exists(out):
+        continue
+    prompt = ("Scrivi in italiano una didascalia breve per un reel TikTok di una cover a chitarra acustica "
+              f"del brano \"{titolo}\", più 5 hashtag. Non inventare fatti sul brano. "
+              "Rispondi solo con la didascalia e gli hashtag.")
+    esito = chiedi("didascalia", prompt)
+    if esito is None:
+        print(f"{titolo}: didascalia rimandata al prossimo giro"); continue
+    testo, chi = esito
+    open(out, "w").write(testo + "\n")
+    print(f"{titolo}: didascalia scritta da {chi}")</pre></div>
+
+  <h3>5 · Prova a mano</h3>
   <p>Dal PC Windows copia un video lungo con più take. Chiamalo come la canzone: il nome del file diventa il titolo nella didascalia.</p>
   <div class="code"><pre>scp "Nome Canzone.mp4" niky@<span class="v" data-ip="srv"></span>:linked/ingresso/</pre></div>
   <p>Aspetta un minuto (lo script ignora i file copiati da meno di 60 secondi), poi sul server:</p>
   <div class="callout info"><b>Perché <code class="i">:Z</code>?</b>Fedora ha una protezione (SELinux) che impedisce ai container di leggere le cartelle. Il <code class="i">:Z</code> alla fine del percorso dice a Docker di sistemare i permessi di quella cartella. Usalo solo su cartelle dedicate come <code class="i">~/linked</code>, mai sulla tua home.</div>
   <div class="code"><pre>cd ~/linked
-docker run --rm -v "$PWD":/work:Z -w /work linked python3 reel.py</pre></div>
-  <p>In <code class="i">uscita</code> trovi <code class="i">..._reel.mp4</code> e <code class="i">..._reel.txt</code> con la didascalia. Guarda il reel: parte e finisce dove avresti tagliato tu?</p>
+docker run --rm -v "$PWD":/work:Z -w /work linked python3 reel.py
+python3 didascalie.py</pre></div>
+  <p>In <code class="i">uscita</code> trovi <code class="i">..._reel.mp4</code> e <code class="i">..._reel.txt</code> con la didascalia. Guarda il reel: parte e finisce dove avresti tagliato tu? Se la didascalia non arriva, guarda <code class="i">scelte.log</code>.</p>
 
-  <h3>4 · Rendilo automatico</h3>
-  <p>Fedora Workstation non ha di serie lo strumento <code class="i">cron</code>: installalo e accendilo.</p>
+  <h3>6 · Rendilo automatico</h3>
+  <p>Un piccolo file lancia le due operazioni una dopo l'altra:</p>
+  <div class="code"><pre>nano giro.sh
+chmod +x giro.sh</pre></div>
+  <div class="code"><span class="lbl">giro.sh</span><pre>#!/bin/sh
+cd /home/niky/linked || exit 1
+docker run --rm -v /home/niky/linked:/work:Z -w /work linked python3 reel.py
+python3 didascalie.py</pre></div>
+  <p>Fedora Workstation non ha di serie lo strumento <code class="i">cron</code>: installalo e accendilo, poi apri il tuo elenco di lavori automatici:</p>
   <div class="code"><pre>sudo dnf install -y cronie
 sudo systemctl enable --now crond
 crontab -e</pre></div>
-  <p>Nel file che si apre aggiungi questa riga, salva ed esci. Il server controllerà la cartella ogni 5 minuti:</p>
-  <div class="code"><pre>*/5 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/reel.lock docker run --rm -v /home/niky/linked:/work:Z -w /work linked python3 reel.py &gt;&gt; reel.log 2&gt;&amp;1</pre></div>
+  <p>Aggiungi queste due righe (la prima serve perché <code class="i">cron</code> trovi <code class="i">claude</code>: se <code class="i">which claude</code> ti dà un altro percorso, correggila), salva ed esci:</p>
+  <div class="code"><pre>PATH=/home/niky/.local/bin:/usr/local/bin:/usr/bin:/bin
+*/5 * * * * flock -n /tmp/reel.lock /home/niky/linked/giro.sh &gt;&gt; /home/niky/linked/reel.log 2&gt;&amp;1</pre></div>
   <p>Da ora basta mettere il video in <code class="i">ingresso</code>, anche da fuori casa con Tailscale (usa <code class="i">aifactory</code> al posto dell'IP nel comando <code class="i">scp</code>). Se qualcosa non va, guarda <code class="i">~/linked/reel.log</code> o chiedi a Claude Code di leggerlo.</p>
-  <div class="callout info"><b>Perché non n8n, per ora?</b>n8n gira in un container e non può lanciare comandi Docker del server senza permessi extra. Per il taglio cron è più semplice e robusto. n8n lo useremo dopo, per esempio per avvisarti quando un reel è pronto.</div>
 
-  <div class="check" data-g="5">
+  <div class="check" data-g="4">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="k5-1"><span>L'immagine <code class="i">linked</code> è stata creata con <code class="i">docker build</code></span></label>
-    <label><input type="checkbox" id="k5-2"><span>Il reel di prova inizia prima dell'attacco e finisce dopo l'ultima nota</span></label>
-    <label><input type="checkbox" id="k5-3"><span>Con l'ultima take giusta: non ha preso una take precedente</span></label>
-    <label><input type="checkbox" id="k5-4"><span>La didascalia è arrivata dal PC nuovo</span></label>
-    <label><input type="checkbox" id="k5-5"><span>Un video messo in <code class="i">ingresso</code> da smartphone o fuori casa diventa reel da solo</span></label>
+    <label><input type="checkbox" id="k4-1"><span>L'immagine <code class="i">linked</code> è stata creata con <code class="i">docker build</code></span></label>
+    <label><input type="checkbox" id="k4-2"><span>Il reel di prova inizia prima dell'attacco e finisce dopo l'ultima nota</span></label>
+    <label><input type="checkbox" id="k4-3"><span>Ha tenuto l'ultima take, non una precedente</span></label>
+    <label><input type="checkbox" id="k4-4"><span>La didascalia è arrivata da Claude (<code class="i">scelte.log</code> dice <b>claude</b>)</span></label>
+    <label><input type="checkbox" id="k4-5"><span>Un video messo in <code class="i">ingresso</code> da smartphone o fuori casa diventa reel da solo</span></label>
   </div>
 </section>
 
-<!-- GUIDA 6 -->
-<section class="view" id="v-guida-6" data-title="Podcast (2° esperimento)" data-grp="Guide passo passo" data-guide="6">
-  <h2>Guida 6: il secondo esperimento, il workflow del podcast</h2>
-  <p class="lead">Prima fallo funzionare a mano con uno script, poi lo automatizzi con n8n. <b>Lo script non è ancora stato provato sul tuo hardware.</b></p>
+<!-- GUIDA 5 -->
+<section class="view" id="v-guida-5" data-title="Momenti divertenti" data-grp="Guide passo passo" data-guide="5">
+  <h2>Guida 5: i momenti divertenti per il video di blooper</h2>
+  <p class="lead">Si fa <b>dopo la Guida 4</b>. Il server trascrive quello che vi dite prima dell'ultima take, poi chiede a Claude di proporti i momenti da mettere in un video di blooper.</p>
 
-  <h3>1 · Crea lo script sul server</h3>
-  <div class="code"><pre>mkdir -p ~/podcast &amp;&amp; cd ~/podcast
-nano trascrivi.py</pre></div>
-  <p>Incolla il codice qui sotto (l'IP del PC nuovo è già quello che hai inserito), salva con <kbd>Ctrl</kbd>+<kbd>O</kbd> ed esci con <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
-  <div class="code"><span class="lbl">trascrivi.py</span><pre>import json, urllib.request
-from faster_whisper import WhisperModel
-
-OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434/api/generate"  # IP del PC nuovo
-
-modello = WhisperModel("small", device="cpu", compute_type="int8")
-segmenti, _ = modello.transcribe("puntata.mp3", language="it")
-testo = "\n".join(f"[{int(s.start)//60:02d}:{int(s.start)%60:02d}] {s.text.strip()}" for s in segmenti)
-open("trascrizione.txt", "w").write(testo)
-
-prompt = "Dalla trascrizione scrivi in italiano: titolo, descrizione breve e capitoli con minutaggio. Non inventare nulla.\n\n" + testo
-dati = {"model": "qwen3:14b", "prompt": prompt, "stream": False, "options": {"num_ctx": 32768}}
-richiesta = urllib.request.Request(OLLAMA, json.dumps(dati).encode(), {"Content-Type": "application/json"})
-risposta = json.load(urllib.request.urlopen(richiesta))
-open("bozza.md", "w").write(risposta["response"])</pre></div>
-
-  <h3>2 · Copia un audio dal PC Windows</h3>
-  <p>Preferibilmente di pochi minuti per la prima prova.</p>
-  <div class="code"><pre>scp puntata.mp3 niky@<span class="v" data-ip="srv"></span>:podcast/</pre></div>
-
-  <h3>3 · Lancia la trascrizione sul server</h3>
-  <p>Dentro <code class="i">~/podcast</code>:</p>
-  <div class="code"><pre>sudo docker run --rm -v "$PWD":/work:Z -w /work -v whisper_cache:/root/.cache python:3.12-slim sh -c "pip install faster-whisper &amp;&amp; python trascrivi.py"</pre></div>
-  <p>Ottieni <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code>. Per puntate lunghe il testo può superare il contesto del modello: in quel caso va diviso in parti.</p>
-
-  <div class="callout info"><b>Poi, nell'ordine</b>
-    <ol style="margin:4px 0 0;padding-left:20px">
-      <li>Cartella condivisa con Windows</li>
-      <li>Workflow n8n che parte al nuovo file</li>
-      <li>Una skill con il tuo stile</li>
-      <li>Claude per rifinire</li>
-    </ol>
-  </div>
-
-  <div class="check" data-g="6">
-    <h5>Verifica</h5>
-    <label><input type="checkbox" id="k6-1"><span>Script creato e audio di prova copiato sul server</span></label>
-    <label><input type="checkbox" id="k6-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
-    <label><input type="checkbox" id="k6-3"><span>La bozza è sensata e non inventa nulla</span></label>
-  </div>
-</section>
-
-<!-- GUIDA 7 -->
-<section class="view" id="v-guida-7" data-title="Momenti divertenti e router" data-grp="Guide passo passo" data-guide="7">
-  <h2>Guida 7: il PC nuovo come nodo e i momenti divertenti</h2>
-  <p class="lead">Si fa <b>dopo la Guida 5</b>. Il server trascrive quello che vi dite prima dell'ultima take, poi chiede a un modello di proporti i momenti da mettere in un video di blooper. Un "router" decide da solo se rispondere con il modello locale o con Claude.</p>
-
-  <div class="callout"><b>Cosa è stato provato e cosa no</b>Ho provato il router (tutti i casi qui sotto), la coda di lavoro e il taglio dell'audio prima dell'ultima take, con un Whisper finto e un server Ollama finto. <b>Non ho provato</b> la vera trascrizione Whisper, il vero Ollama sul tuo PC e l'installazione di Claude Code sul server. Prima prova tutto con un video corto.</div>
+  <div class="callout"><b>Cosa è stato provato e cosa no</b>Ho provato il router (le tre modalità), la coda di lavoro e il taglio dell'audio prima dell'ultima take, con un Whisper finto e un comando <code class="i">claude</code> finto. <b>Non ho provato</b> la vera trascrizione Whisper e Claude Code sul tuo server. Prima prova tutto con un video corto.</div>
   <div class="callout"><b>Cosa NON fa ancora</b>Non sente le risate nell'audio e non monta il video di blooper: ti prepara solo la <b>lista dei momenti candidati</b>, scritta a partire dalla trascrizione. Un modello legge solo testo, quindi non vede facce e gesti. Censura delle parole e montaggio vengono dopo.</div>
+  <div class="callout info"><b>Cosa esce di casa</b>A Claude arriva solo il <b>testo</b> di quello che vi dite prima dell'ultima take, mai audio o video. Il server esegue la trascrizione da solo.</div>
 
-  <h3>Come il server decide: locale o Claude</h3>
-  <p>Per ogni richiesta il router si fa queste domande, <b>in quest'ordine</b>:</p>
-  <ol class="steps">
-    <li><b>Il compito è difficile</b> (per esempio rivedere codice) <b>e Claude è permesso?</b> Risponde Claude.</li>
-    <li><b>Il PC nuovo è spento?</b> Il server <b>aspetta</b> e riprova al prossimo giro. Solo se la richiesta è marcata <i>urgente</i> va a Claude.</li>
-    <li><b>Provo il locale</b>, fino a 2 volte, controllando che la risposta abbia il formato giusto.</li>
-    <li><b>Il locale non ha convinto?</b> Se il compito è "medio" e Claude è permesso, risponde Claude. Se è "facile" o Claude è vietato, riprova dopo.</li>
-  </ol>
-  <div class="callout danger"><b>Dati riservati: mai Claude</b>Una richiesta marcata <code class="i">riservato=True</code> (per esempio audio o testi di clienti) non va mai a Claude, qualunque cosa succeda. In alto in <code class="i">router.py</code>, <code class="i">CLAUDE_OK = False</code> chiude tutto: niente esce più di casa.</div>
+  <h3>Chi risponde: il router</h3>
+  <p>Il file <code class="i">router.py</code> della Guida 4 ha tre modalità, da scegliere in una riga in alto (<code class="i">MODO</code>):</p>
   <div class="tw"><table>
-    <tr><th>Compito</th><th>Chi risponde</th><th>Perché</th></tr>
-    <tr><td>Didascalia e hashtag</td><td>Locale</td><td>Facile, poco da perdere se è mediocre</td></tr>
-    <tr><td>Trascrizione dell'audio</td><td>Whisper, in locale</td><td>Non serve un modello di testo</td></tr>
-    <tr><td>Lista dei momenti divertenti</td><td>Locale, poi Claude se il locale fallisce</td><td>Compito medio: Claude vede solo il <b>testo</b>, mai audio o video</td></tr>
-    <tr><td>Rivedere o scrivere script e workflow</td><td>Claude (tu, in una sessione di Claude Code)</td><td>Difficile e non serve farlo in automatico</td></tr>
-    <tr><td>Audio e testi dei clienti</td><td>Solo locale</td><td>Riservato</td></tr>
-    <tr><td>PC nuovo spento</td><td>Nessuno: si aspetta</td><td>Salvo richiesta urgente</td></tr>
+    <tr><th>Modalità</th><th>Cosa fa</th><th>Quando</th></tr>
+    <tr><td><code class="i">"claude"</code></td><td>Risponde sempre Claude</td><td><b>Oggi</b>, mentre metti a punto il flusso</td></tr>
+    <tr><td><code class="i">"locale"</code></td><td>Risponde solo il PC nuovo, mai Claude</td><td>Dopo la Guida 7, per tenere tutto in casa</td></tr>
+    <tr><td><code class="i">"auto"</code></td><td>Prova il locale; Claude solo se il locale fallisce o il compito è difficile</td><td>Dopo la Guida 7, per risparmiare i limiti di Claude</td></tr>
   </table></div>
-  <p>Ogni scelta viene scritta in <code class="i">scelte.log</code>, così vedi chi ha risposto e perché, e quanto spesso entra in gioco Claude.</p>
+  <div class="callout danger"><b>Dati riservati</b>Una richiesta marcata <code class="i">riservato=True</code> non va mai a Claude. In alto in <code class="i">router.py</code>, <code class="i">CLAUDE_OK = False</code> chiude tutto: niente esce più di casa. Ogni scelta viene scritta in <code class="i">scelte.log</code>.</div>
 
   <h3>1 · Aggiorna l'immagine Docker</h3>
-  <p>Serve Whisper. Aggiungi una riga al Dockerfile della Guida 5:</p>
+  <p>Serve Whisper. Aggiungi una riga al Dockerfile della Guida 4:</p>
   <div class="code"><pre>cd ~/linked
 nano Dockerfile</pre></div>
   <div class="code"><span class="lbl">Dockerfile</span><pre>FROM python:3.12-slim
 RUN apt-get update &amp;&amp; apt-get install -y ffmpeg &amp;&amp; rm -rf /var/lib/apt/lists/*
 RUN pip install numpy faster-whisper</pre></div>
-  <div class="code"><pre>sudo docker build -t linked .</pre></div>
-  <p>Controlla anche di avere la <b>versione aggiornata di <code class="i">reel.py</code></b> della Guida 5: ora si può riutilizzare da altri script.</p>
+  <div class="code"><pre>docker build -t linked .</pre></div>
 
   <h3>2 · Il vostro umorismo</h3>
   <p>Questo file è la "skill" per il modello: più è preciso, meglio funziona. Compilalo <b>con Rodolfo</b> e correggilo ogni volta che il sistema sbaglia.</p>
@@ -713,88 +739,8 @@ for nome in sorted(os.listdir("originali")):
     open(out, "w").write("\n".join(righe) or "(nessun parlato trovato prima dell'ultima take)")
     print(f"{titolo}: {len(righe)} frasi trascritte")</pre></div>
 
-  <h3>4 · Il router</h3>
-  <div class="code"><pre>nano router.py</pre></div>
-  <div class="code"><span class="lbl">router.py</span><pre>import json, os, subprocess, time, urllib.request
-
-OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434"   # IP del PC nuovo
-MODELLO = "qwen3:14b"
-CLAUDE_OK = True   # metti False per non mandare MAI nulla a Claude
-
-# Quanto è difficile ogni compito: facile e medio provano prima il locale.
-COMPITI = {
-    "didascalia": "facile",
-    "candidati": "medio",
-    "revisione_codice": "difficile",
-}
-
-def log(compito, chi, motivo):
-    with open("scelte.log", "a") as f:
-        f.write(f"{time.strftime('%Y-%m-%d %H:%M')}  {compito:18} {chi:8} {motivo}\n")
-
-def pc_acceso():
-    try:
-        urllib.request.urlopen(OLLAMA + "/api/tags", timeout=3)
-        return True
-    except Exception:
-        return False
-
-def locale(prompt):
-    dati = {"model": MODELLO, "prompt": prompt, "stream": False, "think": False,
-            "options": {"num_ctx": 32768}}
-    r = urllib.request.Request(OLLAMA + "/api/generate", json.dumps(dati).encode(),
-                               {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(r, timeout=900))["response"].strip()
-
-def claude(prompt):
-    r = subprocess.run(["claude", "-p", prompt], capture_output=True, text=True, timeout=900)
-    if r.returncode != 0:
-        raise RuntimeError(r.stderr.strip()[:200])
-    return r.stdout.strip()
-
-def chiedi(compito, prompt, riservato=False, urgente=False, valida=lambda t: len(t) &gt; 20):
-    """Ritorna (testo, chi) oppure None se conviene aspettare e riprovare dopo."""
-    livello = COMPITI.get(compito, "medio")
-    puo_claude = CLAUDE_OK and not riservato   # dati riservati: mai fuori casa
-
-    # 1) compito difficile: direttamente Claude, se è permesso
-    if livello == "difficile" and puo_claude:
-        try:
-            t = claude(prompt); log(compito, "claude", "compito difficile"); return t, "claude"
-        except Exception as e:
-            log(compito, "-", f"Claude non risponde: {e}"); return None
-
-    # 2) PC nuovo spento: aspetto (Claude solo se è urgente e permesso)
-    if not pc_acceso():
-        if urgente and puo_claude:
-            try:
-                t = claude(prompt); log(compito, "claude", "PC spento e urgente"); return t, "claude"
-            except Exception as e:
-                log(compito, "-", f"Claude non risponde: {e}"); return None
-        log(compito, "-", "PC nuovo spento: aspetto"); return None
-
-    # 3) provo il locale (fino a 2 volte)
-    for _ in range(2):
-        try:
-            t = locale(prompt)
-            if valida(t):
-                motivo = "difficile ma Claude vietato" if livello == "difficile" else "compito " + livello
-                log(compito, "locale", motivo); return t, "locale"
-        except Exception as e:
-            log(compito, "-", f"locale: {e}")
-
-    # 4) il locale non ha convinto: Claude solo per i compiti medi e se permesso
-    if livello == "medio" and puo_claude:
-        try:
-            t = claude(prompt); log(compito, "claude", "locale non convincente"); return t, "claude"
-        except Exception as e:
-            log(compito, "-", f"Claude non risponde: {e}"); return None
-    log(compito, "-", "risposta locale non valida: riprovo dopo")
-    return None</pre></div>
-  <p>In <code class="i">COMPITI</code> puoi aggiungere altri compiti con il loro livello: <code class="i">facile</code>, <code class="i">medio</code> o <code class="i">difficile</code>.</p>
-
-  <h3>5 · La coda di lavoro</h3>
-  <p>Questo script mette in fila trascrizione e lista candidati, e se qualcosa non si può fare adesso (PC spento) lo rimanda.</p>
+  <h3>4 · La coda di lavoro</h3>
+  <p>Questo script mette in fila trascrizione e lista candidati. Se qualcosa non si può fare adesso, lo rimanda.</p>
   <div class="code"><pre>nano lavora.py</pre></div>
   <div class="code"><span class="lbl">lavora.py</span><pre>import os, subprocess, sys
 from router import chiedi
@@ -810,7 +756,7 @@ def senza(cartella, suffisso, controllo):
 
 # 1) trascrizione del parlato prima dell'ultima take (sul server, senza il PC nuovo)
 if senza("originali", "_parlato.txt", VIDEO):
-    subprocess.run(["docker", "run", "--rm", "-v", f"{BASE}:/work:Z", "-w", "/work",
+    subprocess.run(["docker", "run", "--rm", "-v", f"{BASE}:/work", "-w", "/work",
                     "-v", "whisper_cache:/root/.cache", "linked", "python3", "trascrivi.py"], check=True)
 
 # 2) lista dei momenti divertenti: il router decide chi risponde
@@ -839,34 +785,123 @@ for nome in sorted(os.listdir("uscita")):
     open(out, "w").write(f"&lt;!-- risposto da: {chi} --&gt;\n{testo}\n")
     print(f"{titolo}: candidati scritti da {chi}")</pre></div>
 
-  <h3>6 · Controlla Claude Code e Docker</h3>
-  <p>Claude Code lo hai già installato nella Guida 2 e Docker nella Guida 3. Controlla che rispondano senza <code class="i">sudo</code> (se no, chiudi e riapri <code class="i">ssh</code>). Se non vuoi che il router usi mai Claude, metti <code class="i">CLAUDE_OK = False</code>.</p>
-  <div class="code"><pre>which claude
-docker ps</pre></div>
-
-  <h3>7 · Prova a mano</h3>
-  <p>Serve almeno un video già passato dalla Guida 5 (cioè presente in <code class="i">originali</code>).</p>
+  <h3>5 · Prova a mano</h3>
+  <p>Serve almeno un video già passato dalla Guida 4 (cioè presente in <code class="i">originali</code>).</p>
   <div class="code"><pre>cd ~/linked
 python3 lavora.py
 cat uscita/*_candidati.md
 cat scelte.log</pre></div>
-  <p>In <code class="i">uscita</code> compare <code class="i">..._candidati.md</code> con i momenti proposti e una riga che dice chi ha risposto. Spegni il PC nuovo e riprova: deve rimandare al prossimo giro, senza errori.</p>
+  <p>In <code class="i">uscita</code> compare <code class="i">..._candidati.md</code> con i momenti proposti e una riga che dice chi ha risposto.</p>
 
-  <h3>8 · Fallo partire da solo</h3>
-  <p>Aggiungi una seconda riga al crontab di <code class="i">niky</code> (quello della Guida 5), così Claude resta collegato al tuo profilo:</p>
+  <h3>6 · Fallo partire da solo</h3>
+  <p>Apri di nuovo il crontab: la riga <code class="i">PATH</code> è già a posto dalla Guida 4.</p>
   <div class="code"><pre>crontab -e</pre></div>
-  <p>In cima al file metti la riga <code class="i">PATH</code> (se <code class="i">which claude</code> ti ha dato un altro percorso, correggila) e in fondo la nuova riga:</p>
-  <div class="code"><pre>PATH=/home/niky/.local/bin:/usr/local/bin:/usr/bin:/bin
-*/10 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/lavora.lock python3 lavora.py &gt;&gt; lavora.log 2&gt;&amp;1</pre></div>
-  <p>Il server ora controlla ogni 10 minuti: se il PC nuovo è acceso (Windows o Linux, basta che Ollama risponda) lavora, altrimenti aspetta.</p>
+  <p>Aggiungi in fondo:</p>
+  <div class="code"><pre>*/10 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/lavora.lock python3 lavora.py &gt;&gt; lavora.log 2&gt;&amp;1</pre></div>
+
+  <div class="check" data-g="5">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="k5-1"><span>L'immagine Docker è stata ricostruita con <code class="i">faster-whisper</code></span></label>
+    <label><input type="checkbox" id="k5-2"><span>Esiste <code class="i">_parlato.txt</code> con frasi e minutaggi sensati</span></label>
+    <label><input type="checkbox" id="k5-3"><span>Esiste <code class="i">_candidati.md</code> e <code class="i">scelte.log</code> dice <b>claude</b></span></label>
+    <label><input type="checkbox" id="k5-4"><span>I momenti proposti fanno davvero ridere? Ho aggiornato <code class="i">gusto.md</code> con esempi giusti e sbagliati</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 6 -->
+<section class="view" id="v-guida-6" data-title="Podcast (2° esperimento)" data-grp="Guide passo passo" data-guide="6">
+  <h2>Guida 6: il secondo esperimento, il workflow del podcast</h2>
+  <p class="lead">Prima fallo funzionare a mano, poi lo automatizzi. Il server trascrive l'audio e Claude scrive titolo, descrizione e capitoli. <b>Non è ancora stato provato sul tuo hardware.</b></p>
+  <div class="callout info"><b>Cosa esce di casa</b>A Claude arriva il <b>testo</b> della trascrizione, non l'audio. Per ora è la scelta più semplice; quando passerai al modello locale (Guida 7) potrai tenere tutto in casa.</div>
+
+  <h3>1 · Crea lo script sul server</h3>
+  <div class="code"><pre>mkdir -p ~/podcast &amp;&amp; cd ~/podcast
+nano trascrivi.py</pre></div>
+  <p>Incolla il codice, salva con <kbd>Ctrl</kbd>+<kbd>O</kbd> ed esci con <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
+  <div class="code"><span class="lbl">trascrivi.py</span><pre>from faster_whisper import WhisperModel
+
+modello = WhisperModel("small", device="cpu", compute_type="int8")
+segmenti, _ = modello.transcribe("puntata.mp3", language="it")
+testo = "\n".join(f"[{int(s.start)//60:02d}:{int(s.start)%60:02d}] {s.text.strip()}" for s in segmenti)
+open("trascrizione.txt", "w").write(testo)
+print("fatto: trascrizione.txt")</pre></div>
+
+  <h3>2 · Copia un audio dal PC Windows</h3>
+  <p>Preferibilmente di pochi minuti per la prima prova. Chiamalo <code class="i">puntata.mp3</code>.</p>
+  <div class="code"><pre>scp puntata.mp3 niky@<span class="v" data-ip="srv"></span>:podcast/</pre></div>
+
+  <h3>3 · Trascrivi</h3>
+  <p>Sul server, dentro <code class="i">~/podcast</code>:</p>
+  <div class="code"><pre>docker run --rm -v "$PWD":/work:Z -w /work -v whisper_cache:/root/.cache python:3.12-slim sh -c "pip install faster-whisper &amp;&amp; python trascrivi.py"</pre></div>
+
+  <h3>4 · Chiedi a Claude la bozza</h3>
+  <div class="code"><pre>claude -p "Dalla trascrizione che ti passo scrivi in italiano: titolo, descrizione breve e capitoli con minutaggio. Non inventare nulla." &lt; trascrizione.txt &gt; bozza.md</pre></div>
+  <p>Ottieni <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code>. Le puntate molto lunghe consumano più limiti dell'abbonamento: per le prove usa audio brevi.</p>
+  <div class="callout info"><b>Poi, nell'ordine</b>
+    <ol style="margin:4px 0 0;padding-left:20px">
+      <li>Cartella condivisa con Windows</li>
+      <li>Un workflow che parte al nuovo file (come in Guida 4)</li>
+      <li>Una skill con il tuo stile</li>
+      <li>Il modello locale al posto di Claude (Guida 7)</li>
+    </ol>
+  </div>
+
+  <div class="check" data-g="6">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="k6-1"><span>Script creato e audio di prova copiato sul server</span></label>
+    <label><input type="checkbox" id="k6-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
+    <label><input type="checkbox" id="k6-3"><span>La bozza è sensata e non inventa nulla</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 7 -->
+<section class="view" id="v-guida-7" data-title="AI locale sul PC nuovo" data-grp="Fase 2: AI locale" data-guide="7">
+  <h2>Guida 7: fase 2, l'AI locale sul PC nuovo</h2>
+  <p class="lead">Falla <b>dopo</b> che i flussi delle Guide 4-6 funzionano con Claude. A quel punto il PC nuovo, che resta su Windows, può rispondere al posto di Claude: cambi una riga e il flusso è lo stesso.</p>
+  <div class="callout info"><b>Perché dopo</b>Se il flusso è sbagliato e il modello è debole, non capisci quale dei due non va. Con Claude vedi subito se il problema è il flusso; poi sostituisci il modello.</div>
+
+  <h3>1 · Open WebUI sul server</h3>
+  <p>L'interfaccia di chat privata, raggiungibile anche dallo smartphone.</p>
+  <p>Basato sul <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a>. L'indirizzo di Ollama lo aggiungi dopo, più sotto, nel passo 2.</p>
+  <div class="code"><pre>KEY=$(openssl rand -hex 32)
+sudo docker run -d --name open-webui --restart always -p 3000:8080 -e WEBUI_SECRET_KEY=$KEY -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main</pre></div>
+  <p>Apri <code class="i">http://<span data-ip="srv"></span>:3000</code> e crea subito l'account amministratore.</p>
+  <div class="callout"><b>Se dal PC non si apre</b>Apri la porta nel firewall di Fedora (mai sul router):
+    <div class="code"><pre>sudo firewall-cmd --add-port=3000/tcp --permanent
+sudo firewall-cmd --reload</pre></div></div>
+
+  <h3>2 · Ollama sul PC nuovo, da Windows</h3>
+  <ol class="steps">
+    <li>Installa Ollama per Windows da <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>.</li>
+    <li>In PowerShell scarica un primo modello e provalo:
+      <div class="code"><pre>ollama run qwen3:14b --verbose</pre></div></li>
+    <li>Scrivi una richiesta. Poi, in un'altra finestra, <code class="i">ollama ps</code> deve indicare l'uso della GPU. Modelli più recenti si trovano nella <a href="https://ollama.com/library" target="_blank" rel="noopener">libreria</a>.</li>
+    <li>Per farlo raggiungere dal server: chiudi Ollama dall'area di notifica, aggiungi la variabile utente <code class="i">OLLAMA_HOST</code> = <code class="i">0.0.0.0:11434</code> e riaprilo (<a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a>).</li>
+    <li>In PowerShell <b>come amministratore</b>, permetti l'accesso solo al server:
+      <div class="code"><pre>New-NetFirewallRule -DisplayName "Ollama dal server" -Direction Inbound -Protocol TCP -LocalPort 11434 -RemoteAddress <span class="v" data-ip="srv"></span> -Action Allow</pre></div>
+      <p>Se Windows ti chiede di consentire Ollama sulla rete, <b>non autorizzare le reti pubbliche</b>. Una regola più ampia vanificherebbe il limite al solo server.</p></li>
+    <li>In Open WebUI, da amministratore: <b>Settings &gt; Connections</b>, indirizzo Ollama <code class="i">http://<span data-ip="pc"></span>:11434</code>.</li>
+  </ol>
+  <div class="callout"><b>Da ricordare</b>Per usarlo, il PC nuovo deve essere acceso e non in sospensione. Mentre giochi, gioco e modello si contendono la memoria video.</div>
+
+  
+  <h3>3 · Passa i flussi al modello locale</h3>
+  <p>Sul server, apri <code class="i">router.py</code> e cambia la riga <code class="i">MODO</code>:</p>
+  <div class="code"><pre>nano ~/linked/router.py</pre></div>
+  <ul class="tight">
+    <li><code class="i">MODO = "auto"</code>: prova prima il PC nuovo, Claude solo se serve. Un buon compromesso.</li>
+    <li><code class="i">MODO = "locale"</code>: solo il PC nuovo, mai Claude.</li>
+  </ul>
+  <p>Per provare: lascia in <code class="i">ingresso</code> un video, poi guarda <code class="i">scelte.log</code>: deve dire <b>locale</b>. Spegni il PC nuovo e riprova: in modalità <code class="i">"locale"</code> il server aspetta, in <code class="i">"auto"</code> aspetta e riprova dopo.</p>
+  <div class="callout"><b>Accendere il PC nuovo da lontano</b>Con il cavo Ethernet (anche tramite Powerline, da provare) e il Wake-on-LAN attivo nel BIOS e in Windows, il server può accenderlo. È una guida a parte, da fare quando serve.</div>
 
   <div class="check" data-g="7">
     <h5>Verifica</h5>
-    <label><input type="checkbox" id="k7-1"><span>L'immagine Docker è stata ricostruita con <code class="i">faster-whisper</code></span></label>
-    <label><input type="checkbox" id="k7-2"><span>Esiste <code class="i">_parlato.txt</code> con frasi e minutaggi sensati</span></label>
-    <label><input type="checkbox" id="k7-3"><span>Con il PC nuovo acceso, esiste <code class="i">_candidati.md</code> e <code class="i">scelte.log</code> dice <b>locale</b></span></label>
-    <label><input type="checkbox" id="k7-4"><span>Con il PC nuovo spento, il server rimanda e non dà errori</span></label>
-    <label><input type="checkbox" id="k7-5"><span>I momenti proposti fanno davvero ridere? Ho aggiornato <code class="i">gusto.md</code> con esempi giusti e sbagliati</span></label>
+    <label><input type="checkbox" id="k7-1"><span>Open WebUI si apre dal PC e dallo smartphone</span></label>
+    <label><input type="checkbox" id="k7-2"><span><code class="i">ollama ps</code> mostra la GPU</span></label>
+    <label><input type="checkbox" id="k7-3"><span>Da Open WebUI risponde il modello del PC nuovo</span></label>
+    <label><input type="checkbox" id="k7-4"><span>Con <code class="i">MODO = "auto"</code>, <code class="i">scelte.log</code> dice <b>locale</b></span></label>
+    <label><input type="checkbox" id="k7-5"><span>Con il PC nuovo spento, il server rimanda senza errori</span></label>
   </div>
 </section>
 
