@@ -139,12 +139,13 @@ ul.tight li{margin:4px 0}
 <!-- PANORAMICA -->
 <section class="view" id="v-panoramica" data-title="In breve" data-grp="Il quadro">
   <h2>In breve</h2>
-  <p class="lead">Parti dal vecchio PC come server Linux e lascia il PC nuovo su Windows. Per il primo risultato non servono dual boot, RAM nuova o 15 agenti.</p>
+  <p class="lead">Parti dal vecchio PC come server Linux e lascia il PC nuovo su Windows. Per il primo risultato (i reel di Linked Landscapes) non servono dual boot, RAM nuova o 15 agenti.</p>
   <div class="grid3">
     <div class="card"><span class="tag">Server</span><h4>Vecchio PC</h4>Sempre acceso: riceve i file, lancia le automazioni e ospita l'interfaccia web.</div>
     <div class="card"><span class="tag">Nodo AI</span><h4>PC nuovo</h4>Fa girare i modelli sulla RX 9060 XT, anche da Windows.</div>
     <div class="card"><span class="tag">Claude</span><h4>Nel cloud</h4>Interviene solo per ragionamenti complessi, codice e revisione.</div>
-    <div class="card"><span class="tag">Primo traguardo</span><h4>Una puntata</h4>Metti dentro l'audio e ottieni trascrizione, capitoli e descrizione.</div>
+    <div class="card"><span class="tag">Primo esperimento</span><h4>Linked Landscapes</h4>Metti nella cartella il video con tutte le take: ottieni il reel con l'ultima take e la didascalia.</div>
+    <div class="card"><span class="tag">Secondo esperimento</span><h4>Una puntata</h4>Metti dentro l'audio e ottieni trascrizione, capitoli e descrizione.</div>
   </div>
   <h3>Parole da conoscere</h3>
   <div class="gloss">
@@ -170,7 +171,7 @@ ul.tight li{margin:4px 0}
   <div class="diag" role="img" aria-label="Schema: tu dal browser arrivi al server; il server parla con il PC nuovo e con Claude nel cloud">
     <div class="box"><b>Tu, da PC o smartphone</b><span>browser; da fuori casa con Tailscale</span></div>
     <div class="arrow"></div>
-    <div class="box main"><b>Server: vecchio PC, Ubuntu</b>n8n, Open WebUI, cartelle<br>trascrizione audio<br><span>sempre acceso</span></div>
+    <div class="box main"><b>Server: vecchio PC, Ubuntu</b>n8n, Open WebUI, cartelle<br>taglio video e trascrizione audio<br><span>sempre acceso</span></div>
     <div class="arrow"></div>
     <div class="split">
       <div class="box"><b>Nodo AI: PC nuovo, Windows</b>Ollama sulla RX 9060 XT<br><span>solo quando è acceso</span></div>
@@ -341,8 +342,119 @@ sudo tailscale up</pre></div>
 </section>
 
 <!-- GUIDA 4 -->
-<section class="view" id="v-guida-4" data-title="Primo workflow podcast" data-grp="Guide passo passo" data-guide="4">
-  <h2>Guida 4: il primo workflow del podcast</h2>
+<section class="view" id="v-guida-4" data-title="Video Linked Landscapes" data-grp="Guide passo passo" data-guide="4">
+  <h2>Guida 4: il primo esperimento, i video di Linked Landscapes</h2>
+  <p class="lead">Metti nella cartella il video lungo con tutte le take: il server tiene <b>solo l'ultima take</b>, taglia prima dell'attacco e dopo l'ultima nota, e ti prepara un reel verticale per TikTok con una didascalia scritta dall'AI sul PC nuovo.</p>
+  <div class="callout info"><b>Come funziona</b>Il taglio lo fa <b>ffmpeg</b> analizzando l'audio: trova i blocchi in cui suoni, separati da pause. L'<b>AI locale</b> (Ollama sul PC nuovo) scrive la didascalia e gli hashtag. Il video originale non viene mai cancellato: va nella cartella <code class="i">originali</code>.</div>
+  <div class="callout"><b>Limiti della prima versione</b>Riconosce il suono, non la musica: se tra una take e l'altra parlate senza fare una pausa di almeno 2 secondi prima dell'ultima take, il reel parte troppo presto. Controlla sempre il reel prima di pubblicare. Se il PC nuovo è spento, il reel viene fatto lo stesso e la didascalia viene saltata.</div>
+
+  <h3>1 · Cartelle e strumenti sul server</h3>
+  <p>Funziona dopo le Guide 1 e 2 (Docker). La Guida 3 serve solo per la didascalia.</p>
+  <div class="code"><pre>mkdir -p ~/linked/ingresso ~/linked/uscita ~/linked/originali &amp;&amp; cd ~/linked
+nano Dockerfile</pre></div>
+  <p>Incolla, salva con <kbd>Ctrl</kbd>+<kbd>O</kbd> ed esci con <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
+  <div class="code"><span class="lbl">Dockerfile</span><pre>FROM python:3.12-slim
+RUN apt-get update &amp;&amp; apt-get install -y ffmpeg &amp;&amp; rm -rf /var/lib/apt/lists/*
+RUN pip install numpy</pre></div>
+  <div class="code"><pre>sudo docker build -t linked .</pre></div>
+
+  <h3>2 · Lo script</h3>
+  <div class="code"><pre>nano reel.py</pre></div>
+  <p>Incolla il codice (l'IP del PC nuovo è già quello che hai inserito). In alto trovi i valori da regolare: <code class="i">PAUSA</code>, <code class="i">PRIMA</code>, <code class="i">DOPO</code>.</p>
+  <div class="code"><span class="lbl">reel.py</span><pre>import json, os, re, shutil, subprocess, time, urllib.request
+import numpy as np
+
+OLLAMA = "http://<span class="v" data-ip="pc"></span>:11434/api/generate"  # IP del PC nuovo
+PAUSA = 2.0      # secondi di silenzio che separano due take
+MIN_TAKE = 5.0   # blocchi più corti vengono ignorati
+PRIMA = 0.5      # secondi tenuti prima dell'attacco
+DOPO = 1.0       # secondi tenuti dopo l'ultima nota
+SOGLIA_DB = 12   # quanto sopra il rumore di fondo conta come suono
+FRAME = 0.05
+
+def audio(path):
+    cmd = ["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+
+def ultima_take(x, sr=16000):
+    n = int(sr * FRAME)
+    frames = x[: len(x) // n * n].reshape(-1, n)
+    db = 20 * np.log10(np.sqrt((frames ** 2).mean(axis=1)) + 1e-9)
+    attivo = db &gt; np.percentile(db, 10) + SOGLIA_DB
+    blocchi, inizio, ultimo = [], None, None
+    for i, a in enumerate(attivo):
+        if a:
+            if inizio is None:
+                inizio = i
+            elif (i - ultimo) * FRAME &gt; PAUSA:
+                blocchi.append((inizio, ultimo)); inizio = i
+            ultimo = i
+    if inizio is not None:
+        blocchi.append((inizio, ultimo))
+    blocchi = [(a * FRAME, (b + 1) * FRAME) for a, b in blocchi if (b - a) * FRAME &gt;= MIN_TAKE]
+    return blocchi
+
+def didascalia(titolo):
+    prompt = ("Scrivi in italiano una didascalia breve per un reel TikTok di una cover a chitarra acustica "
+              f"del brano \"{titolo}\", più 5 hashtag. Non inventare fatti sul brano.")
+    dati = {"model": "qwen3:14b", "prompt": prompt, "stream": False, "think": False}
+    try:
+        r = urllib.request.Request(OLLAMA, json.dumps(dati).encode(), {"Content-Type": "application/json"})
+        testo = json.load(urllib.request.urlopen(r, timeout=300))["response"]
+        return re.sub(r"&lt;think&gt;.*?&lt;/think&gt;", "", testo, flags=re.S).strip()
+    except Exception as e:
+        return f"(PC nuovo non raggiungibile, didascalia saltata: {e})"
+
+os.makedirs("uscita", exist_ok=True); os.makedirs("originali", exist_ok=True)
+for nome in sorted(os.listdir("ingresso")):
+    if not nome.lower().endswith((".mp4", ".mov", ".m4v", ".mkv")):
+        continue
+    src = os.path.join("ingresso", nome)
+    if time.time() - os.path.getmtime(src) &lt; 60:
+        continue  # copia ancora in corso: lo riprendo al prossimo giro
+    titolo = os.path.splitext(nome)[0]
+    blocchi = ultima_take(audio(src))
+    if not blocchi:
+        print(f"{nome}: nessuna take trovata, lo lascio in ingresso"); continue
+    a, b = blocchi[-1]
+    inizio, fine = max(0, a - PRIMA), b + DOPO
+    print(f"{nome}: {len(blocchi)} take, tengo l'ultima da {inizio:.1f}s a {fine:.1f}s")
+    out = os.path.join("uscita", titolo + "_reel.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(inizio), "-to", str(fine), "-i", src,
+                    "-c:v", "libx264", "-crf", "18", "-c:a", "aac", out], check=True)
+    open(os.path.join("uscita", titolo + "_reel.txt"), "w").write(didascalia(titolo))
+    shutil.move(src, os.path.join("originali", nome))</pre></div>
+
+  <h3>3 · Prova a mano</h3>
+  <p>Dal PC Windows copia un video lungo con più take. Chiamalo come la canzone: il nome del file diventa il titolo nella didascalia.</p>
+  <div class="code"><pre>scp "Nome Canzone.mp4" niky@<span class="v" data-ip="srv"></span>:linked/ingresso/</pre></div>
+  <p>Aspetta un minuto (lo script ignora i file copiati da meno di 60 secondi), poi sul server:</p>
+  <div class="code"><pre>cd ~/linked
+sudo docker run --rm -v "$PWD":/work -w /work linked python3 reel.py</pre></div>
+  <p>In <code class="i">uscita</code> trovi <code class="i">..._reel.mp4</code> e <code class="i">..._reel.txt</code> con la didascalia. Guarda il reel: parte e finisce dove avresti tagliato tu?</p>
+
+  <h3>4 · Rendilo automatico</h3>
+  <p>Ora il server controlla la cartella ogni 5 minuti. Apri il crontab di root (<code class="i">sudo</code> serve per Docker):</p>
+  <div class="code"><pre>sudo crontab -e</pre></div>
+  <p>Aggiungi in fondo questa riga, salva ed esci:</p>
+  <div class="code"><pre>*/5 * * * * cd /home/niky/linked &amp;&amp; flock -n /tmp/reel.lock docker run --rm -v /home/niky/linked:/work -w /work linked python3 reel.py &gt;&gt; reel.log 2&gt;&amp;1</pre></div>
+  <p>Da ora basta mettere il video in <code class="i">ingresso</code>, anche da fuori casa con Tailscale (usa l'IP Tailscale del server al posto di quello di casa nel comando <code class="i">scp</code>). Se qualcosa non va, guarda <code class="i">~/linked/reel.log</code>.</p>
+  <div class="callout info"><b>Perché non n8n, per ora?</b>n8n gira in un container e non può lanciare comandi Docker del server senza permessi extra. Per il taglio cron è più semplice e robusto. n8n lo useremo dopo, per esempio per avvisarti quando un reel è pronto.</div>
+
+  <div class="check" data-g="4">
+    <h5>Verifica</h5>
+    <label><input type="checkbox" id="c4lt-1"><span>L'immagine <code class="i">linked</code> è stata creata con <code class="i">docker build</code></span></label>
+    <label><input type="checkbox" id="c4lt-2"><span>Il reel di prova inizia prima dell'attacco e finisce dopo l'ultima nota</span></label>
+    <label><input type="checkbox" id="c4lt-3"><span>Con l'ultima take giusta: non ha preso una take precedente</span></label>
+    <label><input type="checkbox" id="c4lt-4"><span>La didascalia è arrivata dal PC nuovo</span></label>
+    <label><input type="checkbox" id="c4lt-5"><span>Un video messo in <code class="i">ingresso</code> da smartphone o fuori casa diventa reel da solo</span></label>
+  </div>
+</section>
+
+<!-- GUIDA 5 -->
+<section class="view" id="v-guida-5" data-title="Podcast (2° esperimento)" data-grp="Guide passo passo" data-guide="5">
+  <h2>Guida 5: il secondo esperimento, il workflow del podcast</h2>
   <p class="lead">Prima fallo funzionare a mano con uno script, poi lo automatizzi con n8n. <b>Lo script non è ancora stato provato sul tuo hardware.</b></p>
 
   <h3>1 · Crea lo script sul server</h3>
@@ -383,7 +495,7 @@ open("bozza.md", "w").write(risposta["response"])</pre></div>
     </ol>
   </div>
 
-  <div class="check" data-g="4">
+  <div class="check" data-g="5">
     <h5>Verifica</h5>
     <label><input type="checkbox" id="c4-1"><span>Script creato e audio di prova copiato sul server</span></label>
     <label><input type="checkbox" id="c4-2"><span>Esistono <code class="i">trascrizione.txt</code> e <code class="i">bozza.md</code></span></label>
